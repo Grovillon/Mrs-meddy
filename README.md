@@ -36,7 +36,7 @@ src/
     cart/              basket drawer
     ui/                shared primitives (Button, Card, Reveal, etc.)
   lib/
-    data/              static content (meals, categories, weekly menu, deli, testimonials, FAQ)
+    data/              static content (meals, categories, weekly menu, olive oil, testimonials, FAQ)
     site-config.ts     brand-wide constants (nav, hours, contact info)
     cart-context.tsx   client-side basket state
     types.ts           shared domain types

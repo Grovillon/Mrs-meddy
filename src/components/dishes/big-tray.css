@@ -1,0 +1,11 @@
+.bt-piece,
+.bt-tray,
+.bt-shadow {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transition: transform 0.55s cubic-bezier(0.3, 1.45, 0.45, 1);
+}
+.bt-piece[data-up="true"] { transform: translateY(var(--lift)) rotate(var(--tip)); }
+[data-whole="true"] .bt-piece { transition: transform 0.34s cubic-bezier(0.5, 0, 0.75, 1); }
+[data-whole="true"] .bt-tray { transform: translateY(-46px) rotate(-1.2deg); transition-delay: 0.3s; }
+[data-whole="true"] .bt-shadow { transform: scale(0.88); transition-delay: 0.3s; }

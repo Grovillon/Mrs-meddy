@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "Mrs Meddy",
   tagline: "Home cooked. Made with love.",
   description:
-    "Mrs Meddy brings slow-cooked, home-style Greek meals to your table — the same recipes passed down through generations, made fresh every single day.",
+    "Mrs Meddy brings slow-cooked, home-style Greek meals to your table: the same recipes passed down through generations, made fresh every single day.",
   url: "https://mrsmeddy.com",
   locale: "en_GB",
   phone: "+44 20 1234 5678",
@@ -30,9 +30,9 @@ export const siteConfig = {
   nav: [
     { label: "Menu", href: "/menu" },
     { label: "Today's Menu", href: "/menu/today" },
-    { label: "Family Meals", href: "/family-meals" },
-    { label: "Greek Deli", href: "/greek-deli" },
-    { label: "About", href: "/about" },
+    { label: "Family Trays", href: "/family-trays" },
+    { label: "Olive Oil", href: "/olive-oil" },
+    { label: "Our Story", href: "/about" },
     { label: "FAQ", href: "/faq" },
   ],
   footerNav: [
@@ -41,14 +41,14 @@ export const siteConfig = {
       links: [
         { label: "Menu", href: "/menu" },
         { label: "Today's Menu", href: "/menu/today" },
-        { label: "Family Meals", href: "/family-meals" },
-        { label: "Greek Deli", href: "/greek-deli" },
+        { label: "Family Trays", href: "/family-trays" },
+        { label: "Olive Oil", href: "/olive-oil" },
       ],
     },
     {
       title: "Mrs Meddy",
       links: [
-        { label: "About Us", href: "/about" },
+        { label: "Our Story", href: "/about" },
         { label: "Pre-order", href: "/pre-order" },
         { label: "FAQ", href: "/faq" },
         { label: "Contact", href: "/contact" },

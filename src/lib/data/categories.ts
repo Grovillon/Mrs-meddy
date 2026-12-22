@@ -30,6 +30,7 @@ export const categories: Category[] = [
     name: "Family Trays",
     description: "One tray, the whole table fed",
     color: "blue",
+    href: "/family-trays",
   },
   {
     slug: "desserts",
@@ -38,10 +39,11 @@ export const categories: Category[] = [
     color: "yellow",
   },
   {
-    slug: "greek-deli",
-    name: "Greek Deli",
-    description: "Oils, cheeses & pantry staples from home",
+    slug: "olive-oil",
+    name: "Olive Oil",
+    description: "The oil we cook with, by the bottle",
     color: "pink",
+    href: "/olive-oil",
   },
   {
     slug: "weekly-specials",

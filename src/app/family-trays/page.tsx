@@ -5,14 +5,15 @@ import { PageHero } from "@/components/ui/page-hero";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/ui/reveal";
 import { Button } from "@/components/ui/button";
+import { DishLink } from "@/components/dish-window/dish-window";
 import { DishPlate } from "@/components/ui/dish-plate";
 import { familyTrays } from "@/lib/data/family-trays";
 import { formatPrice } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Family Meals",
+  title: "Family Trays",
   description:
-    "Order whole trays of Mrs Meddy's signature dishes, sized to feed the whole family — no cooking, no washing up.",
+    "Order whole trays of Mrs Meddy's signature dishes, sized to feed the whole family. No cooking, no washing up.",
 };
 
 const points = [
@@ -33,7 +34,7 @@ const points = [
   },
 ];
 
-export default function FamilyMealsPage() {
+export default function FamilyTraysPage() {
   return (
     <>
       <PageHero
@@ -77,36 +78,42 @@ export default function FamilyMealsPage() {
             eyebrow="The trays"
             eyebrowColor="green"
             title="Choose your family's Sunday"
-            description="Each tray is cooked to order in one dish, exactly the way it would be made for family — just sized for more chairs."
+            description="Each tray is cooked to order in one dish, exactly the way it would be made for family, just sized for more chairs."
           />
 
-          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <div className="mt-12 grid grid-cols-1 gap-3 min-[20em]:grid-cols-2 sm:gap-6">
             {familyTrays.map((tray, i) => (
               <Reveal key={tray.slug} delay={i * 0.1}>
-                <article className="flex flex-col overflow-hidden rounded-3xl bg-cream soft-shadow sm:flex-row">
-                  <DishPlate
-                    color={tray.color}
-                    className="aspect-[4/3] w-full sm:aspect-auto sm:w-56"
-                  />
-                  <div className="flex flex-1 flex-col gap-3 p-7">
-                    <div className="flex items-start justify-between gap-3">
-                      <h3 className="font-display text-xl text-ink">
-                        {tray.name}
-                      </h3>
-                      <span className="whitespace-nowrap font-display text-lg text-ink">
-                        {formatPrice(tray.price)}
+                {/* It goes by its own width: two to a row on a phone, and beside its picture only where there is room. */}
+                <article className="@container relative h-full overflow-hidden rounded-3xl bg-cream soft-shadow">
+                  <div className="flex h-full flex-col @min-[28rem]:flex-row">
+                    <DishPlate
+                      slug={tray.slug}
+                      color={tray.color}
+                      className="aspect-[4/3] w-full @min-[28rem]:aspect-auto @min-[28rem]:w-52 @min-[32rem]:w-56"
+                    />
+                    <div className="flex min-w-0 flex-1 flex-col gap-2 break-words p-3.5 @min-[12.5rem]:gap-3 @min-[12.5rem]:p-7">
+                      <div className="flex flex-col gap-1 @min-[12.5rem]:flex-row @min-[12.5rem]:items-start @min-[12.5rem]:justify-between @min-[12.5rem]:gap-3">
+                        <h3 className="font-display text-[1.05rem] leading-tight text-ink @min-[12.5rem]:text-xl">
+                          <DishLink slug={tray.slug} whole>{tray.name}</DishLink>
+                        </h3>
+                        <span className="whitespace-nowrap font-display text-lg text-ink">
+                          {formatPrice(tray.price)}
+                        </span>
+                      </div>
+                      <span className="flex items-center gap-1.5 text-[0.8rem] text-ink-soft @min-[12.5rem]:text-sm">
+                        <Users size={14} />
+                        {tray.serves}
                       </span>
+                      <p className="flex-1 text-[0.8rem] leading-snug text-ink-soft @min-[12.5rem]:text-sm @min-[12.5rem]:leading-relaxed">
+                        {tray.description}
+                      </p>
+                      <div className="relative z-10 mt-2 w-fit">
+                        <Button href="/pre-order" variant="outline" className="h-11 px-4 text-sm @min-[12.5rem]:h-12 @min-[12.5rem]:px-6 @min-[12.5rem]:text-[0.95rem]">
+                          <span>Pre-order<span className="hidden @min-[15.5rem]:inline"> this tray</span></span>
+                        </Button>
+                      </div>
                     </div>
-                    <span className="flex items-center gap-1.5 text-sm text-ink-soft">
-                      <Users size={14} />
-                      {tray.serves}
-                    </span>
-                    <p className="flex-1 text-sm leading-relaxed text-ink-soft">
-                      {tray.description}
-                    </p>
-                    <Button href="/pre-order" variant="outline" className="mt-2 w-fit">
-                      Pre-order this tray
-                    </Button>
                   </div>
                 </article>
               </Reveal>

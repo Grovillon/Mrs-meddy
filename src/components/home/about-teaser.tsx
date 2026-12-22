@@ -24,7 +24,7 @@ export function AboutTeaser() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="max-w-lg text-balance text-base leading-relaxed text-ink-soft sm:text-lg">
-              Mrs Meddy started the way most good things do — around a table,
+              Mrs Meddy started the way most good things do: around a table,
               with a recipe that was never written down, only remembered.
               What began as Sunday lunch for family has become a small
               kitchen that cooks the same way, for anyone who misses it.

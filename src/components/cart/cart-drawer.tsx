@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Minus, Plus, ShoppingBasket, X } from "lucide-react";
 import { useCart } from "@/lib/cart-context";
 import { Button } from "@/components/ui/button";
+import { DishLink } from "@/components/dish-window/dish-window";
 import { DishPlate } from "@/components/ui/dish-plate";
 import { formatPrice } from "@/lib/utils";
 
@@ -48,7 +49,7 @@ export function CartDrawer() {
               <div className="flex flex-1 flex-col items-center justify-center gap-3 px-6 text-center">
                 <ShoppingBasket size={36} className="text-ink-faint" />
                 <p className="text-ink-soft">
-                  Your basket is empty — for now. Add something warm from the
+                  Your basket is empty, for now. Add something warm from the
                   menu.
                 </p>
                 <Button href="/menu" size="sm" onClick={closeCart}>
@@ -67,9 +68,11 @@ export function CartDrawer() {
                       exit={{ opacity: 0, x: 40 }}
                       className="flex items-center gap-4 border-b border-cream-deep py-4 last:border-none"
                     >
-                      <DishPlate color={item.color} className="h-16 w-16 shrink-0 rounded-2xl" />
+                      <DishPlate slug={item.slug} color={item.color} className="h-16 w-16 shrink-0 rounded-2xl" />
                       <div className="flex-1">
-                        <p className="font-medium text-ink">{item.name}</p>
+                        <p className="font-medium text-ink">
+                          <DishLink slug={item.slug}>{item.name}</DishLink>
+                        </p>
                         <p className="text-sm text-ink-soft">
                           {formatPrice(item.price)}
                         </p>

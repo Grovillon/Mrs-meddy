@@ -10,7 +10,7 @@ import { siteConfig } from "@/lib/site-config";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with Mrs Meddy — questions, catering enquiries, or just to say hello.",
+    "Get in touch with Mrs Meddy: questions, catering enquiries, or just to say hello.",
 };
 
 export default function ContactPage() {
@@ -20,7 +20,7 @@ export default function ContactPage() {
         eyebrow="Say hello"
         color="pink"
         title="We'd love to hear from you"
-        description="Questions about an order, catering for an event, or just want to say the moussaka was good — we're listening."
+        description="Questions about an order, catering for an event, or just want to say the moussaka was good? We're listening."
       />
 
       <section className="py-16 sm:py-20">

@@ -6,7 +6,7 @@ import { PreOrderForm } from "@/components/preorder/preorder-form";
 export const metadata: Metadata = {
   title: "Pre-order",
   description:
-    "Reserve today's menu or a family tray ahead of time — choose collection or delivery and a time that suits you.",
+    "Reserve today's menu or a family tray ahead of time. Choose collection or delivery and a time that suits you.",
 };
 
 export default function PreOrderPage() {
@@ -16,7 +16,7 @@ export default function PreOrderPage() {
         eyebrow="Plan ahead"
         color="blue"
         title="Pre-order your next meal"
-        description="Choose your meals, pick a time, and we'll have it ready — cooked fresh, exactly when you need it."
+        description="Choose your meals, pick a time, and we'll have it ready, cooked fresh, exactly when you need it."
       />
 
       <section className="py-16 sm:py-20">

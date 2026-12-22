@@ -1,130 +1,166 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { ChevronDown, Flame, Leaf, Timer } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useDishWindow } from "@/components/dish-window/dish-window";
+import { DishArt } from "@/components/dishes/dish-art";
+import { Meddy } from "@/components/meddy/meddy";
+import { MeddyRig } from "@/components/meddy/rig";
+import { onPointerMove, pointer, pointerIdle } from "@/components/meddy/pointer";
+import { placeOf, prefersStill, useFrames } from "@/components/meddy/use-frames";
 import { Button } from "@/components/ui/button";
-import { Mascot } from "@/components/mascot/mascot";
-import { Container } from "@/components/ui/container";
+import "./hero.css";
 
-const trustPoints = [
-  { icon: Flame, label: "Cooked fresh, every day" },
-  { icon: Timer, label: "Slow-cooked, never rushed" },
-  { icon: Leaf, label: "Real Greek ingredients" },
-];
+/** What is on the worktop, left to right, and what she tells you about it. */
+const dishes = [
+  {
+    slug: "beef-stifado",
+    place: "stifado",
+    name: "Stifado",
+    line: "Beef stewed in red wine, with nearly as many little onions as meat.",
+  },
+  {
+    slug: "gemista",
+    place: "gemista",
+    name: "Gemista",
+    line: "Tomatoes and peppers full of herby rice. No meat, and nobody ever asks where it went.",
+  },
+  {
+    slug: "moussaka",
+    place: "moussaka",
+    name: "Moussaka",
+    line: "Aubergine, minced lamb and a good thick béchamel. Everybody wants the corner.",
+  },
+] as const;
+
+type Slug = (typeof dishes)[number]["slug"];
+const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 
 export function Hero() {
+  const openDish = useDishWindow();
+  const scene = useRef<HTMLElement>(null);
+  const cook = useRef<SVGSVGElement>(null);
+  const rig = useRef<MeddyRig | null>(null);
+  const plates = useRef(new Map<Slug, HTMLButtonElement>());
+  const [open, setOpen] = useState<Slug | null>(null);
+  const [peek, setPeek] = useState(false);
+  const openRef = useRef<Slug | null>(null);
+  const closing = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const telling = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  const show = useCallback((slug: Slug | null) => {
+    clearTimeout(closing.current);
+    if (openRef.current === slug) return;
+    openRef.current = slug;
+    setOpen(slug);
+    if (slug && !prefersStill()) rig.current?.openEyes(); /* to see which one it is */
+  }, []);
+  const hideSoon = useCallback(() => {
+    clearTimeout(closing.current);
+    closing.current = setTimeout(() => show(null), 380);
+  }, [show]);
+
+  /* With a mouse the lid is already up when you click. A finger gets to see it lift first. */
+  const touch = useRef(false);
+  const choose = (slug: Slug, from: HTMLElement, wait: boolean) => {
+    show(slug);
+    clearTimeout(telling.current);
+    if (!wait || prefersStill()) return openDish(slug, from);
+    const at = scrollY;
+    telling.current = setTimeout(() => Math.abs(scrollY - at) < 40 && openDish(slug, from), 950);
+  };
+
+  useEffect(() => {
+    if (cook.current) rig.current = new MeddyRig(cook.current);
+    if (prefersStill()) {
+      rig.current?.freeze();
+      return;
+    }
+    /* What moves by itself, once: she opens her eyes and sees you, then the pot simmers and she looks round at it. */
+    const seesYou = setTimeout(() => rig.current?.openEyes(2.2), 500);
+    const lift = setTimeout(() => !openRef.current && setPeek(true), 1500);
+    const drop = setTimeout(() => setPeek(false), 2900);
+    return () => [seesYou, lift, drop, closing.current, telling.current].forEach(clearTimeout);
+  }, []);
+
+  /* She looks at whatever is open; otherwise at the cursor; otherwise back to her bowl. */
+  const wake = useFrames(scene, (dt) => {
+    const her = rig.current;
+    if (!her || !cook.current) return;
+    const box = placeOf(cook.current);
+    const unit = box.width / 650;
+    const nose = { x: box.left + 310 * unit, y: box.top + 310 * unit };
+    const bowl = { x: box.left + 385 * unit, y: box.top + 598 * unit };
+    const looksAt = openRef.current ?? (peek ? "beef-stifado" : null);
+    const plate = looksAt && plates.current.get(looksAt);
+    const dish = plate && placeOf(plate);
+    const watching = pointerIdle() < 2600;
+
+    if (dish) her.look((dish.left + dish.width / 2 - nose.x) / (420 * unit), (dish.top + dish.height * 0.45 - nose.y) / (520 * unit));
+    else if (watching) her.look((pointer.x - nose.x) / Math.max(260, innerWidth * 0.3), (pointer.y - nose.y) / Math.max(230, innerHeight * 0.36));
+    else her.rest();
+
+    if (watching) her.stir(clamp((pointer.x - bowl.x) / (innerWidth * 0.3), -1, 1), clamp((pointer.y - bowl.y) / (innerHeight * 0.3), -1, 1));
+    else her.stir(0, 0);
+    her.step(dt);
+    return !her.settled;
+  });
+
+  useEffect(() => onPointerMove(() => pointer.speed > 3 && rig.current?.hurry(pointer.speed / 46)), []);
+  useEffect(() => { wake.current(); }, [open, peek, wake]);
+
+  const said = dishes.find((d) => d.slug === open);
+
   return (
-    <section className="relative overflow-hidden pt-8 sm:pt-12 lg:pt-16">
-      {/* Background blobs */}
-      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <motion.div
-          className="absolute -left-24 top-10 h-72 w-72 rounded-full bg-pastel-blue/50 blur-3xl"
-          animate={{ y: [0, 24, 0], x: [0, 12, 0] }}
-          transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div
-          className="absolute right-0 top-32 h-[26rem] w-[26rem] rounded-full bg-pastel-pink/70 blur-3xl"
-          animate={{ y: [0, -20, 0], x: [0, -16, 0] }}
-          transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div
-          className="absolute left-1/3 bottom-0 h-64 w-64 rounded-full bg-pastel-yellow/40 blur-3xl"
-          animate={{ y: [0, 18, 0] }}
-          transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-        />
+    <section ref={scene} className="kitchen" aria-labelledby="hero-title">
+      <div className="kitchen-table" aria-hidden="true" />
+
+      <div className="kitchen-says">
+        <div className="kitchen-lines">
+          <div data-on={!said}>
+            <h1 id="hero-title">You look hungry.</h1>
+            <p>
+              I&rsquo;m Meddy. I cook the food Greek families eat at home: a few dishes a day, in big pots and
+              deep trays. Go on, lift a lid.
+            </p>
+          </div>
+          {dishes.map((dish) => (
+            <div key={dish.slug} data-on={open === dish.slug} aria-hidden="true">
+              <p className="kitchen-name">{dish.name}.</p>
+              <p>{dish.line}</p>
+            </div>
+          ))}
+        </div>
+        <Button href="/menu/today" size="lg">
+          See today&rsquo;s menu
+        </Button>
       </div>
 
-      <Container className="grid items-center gap-16 pb-16 lg:grid-cols-2 lg:gap-8 lg:pb-24">
-        <div className="flex flex-col items-start gap-7">
-          <motion.span
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-ink-soft soft-shadow"
+      <div className="kitchen-stage">
+        <Meddy ref={cook} pose="stirring" id="hero-cook" className="kitchen-cook" />
+        {dishes.map((dish) => (
+          <button
+            key={dish.slug}
+            ref={(el) => {
+              if (el) plates.current.set(dish.slug, el);
+              else plates.current.delete(dish.slug);
+            }}
+            type="button"
+            className={`kitchen-dish kitchen-dish--${dish.place}`}
+            data-open={open === dish.slug}
+            data-peek={peek && !open && dish.slug === "beef-stifado"}
+            aria-haspopup="dialog"
+            aria-label={`${dish.name}. ${dish.line}`}
+            onPointerDown={(e) => { touch.current = e.pointerType !== "mouse"; }}
+            onPointerEnter={(e) => e.pointerType === "mouse" && show(dish.slug)}
+            onPointerLeave={(e) => e.pointerType === "mouse" && hideSoon()}
+            onFocus={(e) => e.currentTarget.matches(":focus-visible") && show(dish.slug)}
+            onBlur={() => show(null)}
+            onClick={(e) => choose(dish.slug, e.currentTarget, e.detail > 0 && touch.current)}
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-pastel-green-deep" />
-            A kitchen, not a takeaway
-          </motion.span>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="font-display text-balance text-4xl leading-[1.05] text-ink sm:text-5xl lg:text-6xl xl:text-[4.2rem]"
-          >
-            Someone cooked
-            <br />
-            for you today.
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="max-w-md text-balance text-lg leading-relaxed text-ink-soft"
-          >
-            Home-style Greek meals, slow-cooked daily by Mrs Meddy — inspired
-            by Sunday lunches and recipes that were never written down, only
-            remembered.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.3 }}
-            className="flex flex-wrap items-center gap-3 pt-1"
-          >
-            <Button href="/pre-order" size="lg">
-              Order Now
-            </Button>
-            <Button href="/menu/today" variant="secondary" size="lg">
-              Today&rsquo;s Menu
-            </Button>
-          </motion.div>
-
-          <motion.ul
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.45 }}
-            className="mt-4 flex flex-wrap gap-x-6 gap-y-3"
-          >
-            {trustPoints.map(({ icon: Icon, label }) => (
-              <li
-                key={label}
-                className="flex items-center gap-2 text-sm text-ink-soft"
-              >
-                <Icon size={16} className="text-pastel-pink-deep" />
-                {label}
-              </li>
-            ))}
-          </motion.ul>
-        </div>
-
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-          className="relative flex justify-center lg:justify-end"
-        >
-          <Mascot size={480} />
-        </motion.div>
-      </Container>
-
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1, duration: 0.6 }}
-        className="hidden justify-center pb-6 lg:flex"
-        aria-hidden="true"
-      >
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-          className="text-ink-faint"
-        >
-          <ChevronDown size={22} />
-        </motion.div>
-      </motion.div>
+            <DishArt slug={dish.slug} />
+          </button>
+        ))}
+      </div>
     </section>
   );
 }

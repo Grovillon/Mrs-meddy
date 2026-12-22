@@ -1,0 +1,59 @@
+/* The line and colours Mrs Meddy is drawn with. Sampled from the logo, used only on her. */
+.meddy {
+  --m-ink: #22606f;
+  overflow: visible;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.meddy path,
+.meddy ellipse,
+.meddy circle {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.m-line,
+.m-mark,
+.m-finger,
+.m-crease,
+.m-rimline {
+  fill: none;
+  stroke: var(--m-ink);
+}
+.m-line { stroke-width: 14; }
+.m-mark { stroke-width: 10.5; }
+.m-finger,
+.m-crease,
+.m-rimline { stroke-width: 9; }
+
+.m-hair { fill: #fbf1e7; stroke: var(--m-ink); stroke-width: 14; }
+.m-fill-hair { fill: #fbf1e7; }
+.m-fill-skin,
+.m-skin { fill: #fdca9f; }
+.m-skin2 { fill: #fdca9f; stroke: var(--m-ink); stroke-width: 12; }
+.m-pink { fill: #fb7aa1; stroke: var(--m-ink); stroke-width: 13; }
+.m-fill-pink { fill: #fb7aa1; }
+.m-collar { fill: #fb7aa1; stroke: var(--m-ink); stroke-width: 20; paint-order: stroke; }
+.m-blue { fill: #aecce9; stroke: var(--m-ink); stroke-width: 12; }
+
+.m-steel { fill: #b9bdc1; stroke: var(--m-ink); stroke-width: 12; }
+.m-rim { fill: #c3d0d5; stroke: var(--m-ink); stroke-width: 9.5; }
+.m-inside { fill: #92969b; }
+.m-cream { fill: #fcdd9e; stroke: var(--m-ink); stroke-width: 9; }
+.m-shine { fill: none; stroke: #fffdf6; stroke-width: 7; }
+.m-swirl path { fill: none; stroke: #f1bb4e; stroke-width: 7; }
+
+.m-glasses path,
+.m-glasses ellipse { fill: none; stroke: #faad21; stroke-width: 10.5; }
+.meddy .m-armGL,
+.meddy .m-armGR { stroke-linecap: butt; }
+.m-mouth-in { fill: var(--m-ink); stroke: var(--m-ink); stroke-width: 2; }
+.m-tongue { fill: #ea463e; }
+.m-blush { fill: #fb7aa1; opacity: 0; }
+.m-open { fill: var(--m-ink); }
+.m-open circle { fill: #fff; }
+
+.m-wires path { fill: none; stroke: var(--m-ink); stroke-width: 7; }
+.m-neck { fill: none; stroke: var(--m-ink); stroke-width: 20; }
+.m-steelbar { fill: #b9bdc1; stroke: var(--m-ink); stroke-width: 11; }
+.m-motion path { fill: none; stroke: var(--m-ink); stroke-width: 5.5; }

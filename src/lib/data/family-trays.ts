@@ -5,7 +5,7 @@ export const familyTrays: FamilyTray[] = [
     slug: "family-moussaka",
     name: "Family Moussaka",
     description:
-      "Our signature moussaka, baked in a full tray — layered, rested and ready to share.",
+      "Our signature moussaka, baked in a full tray, layered, rested and ready to share.",
     serves: "Serves 4–6",
     price: 42,
     color: "pink",

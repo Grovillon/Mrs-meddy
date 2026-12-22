@@ -17,7 +17,7 @@ export const testimonials: Testimonial[] = [
     name: "Sofia D.",
     role: "First-time customer",
     quote:
-      "Everything tastes unhurried. You can tell nothing was rushed to get to your table — it's rare and it's wonderful.",
+      "Everything tastes unhurried. You can tell nothing was rushed to get to your table. It's rare and it's wonderful.",
   },
   {
     name: "James R.",

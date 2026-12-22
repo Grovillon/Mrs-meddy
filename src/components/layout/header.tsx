@@ -41,7 +41,7 @@ export function Header() {
       className={cn(
         "sticky top-0 z-50 transition-all duration-300",
         scrolled
-          ? "bg-cream/85 shadow-[0_1px_0_0_rgba(44,36,29,0.06)] backdrop-blur-md"
+          ? "bg-cream shadow-[0_1px_0_0_rgba(44,36,29,0.06)] lg:bg-cream/85 lg:backdrop-blur-md"
           : "bg-transparent",
       )}
     >
@@ -60,12 +60,12 @@ export function Header() {
               priority
             />
           </span>
-          <span className="font-display text-xl leading-none text-ink">
+          <span className="whitespace-nowrap font-display text-xl leading-none text-ink">
             Mrs Meddy
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
+        <nav className="hidden items-center lg:flex xl:gap-1" aria-label="Primary">
           {siteConfig.nav.map((item) => {
             const active = pathname === item.href;
             return (
@@ -73,7 +73,7 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "focus-ring relative rounded-full px-4 py-2 text-sm font-medium text-ink-soft transition-colors hover:text-ink",
+                  "focus-ring relative whitespace-nowrap rounded-full px-1.5 py-2 xl:px-4 text-sm font-medium text-ink-soft transition-colors hover:text-ink",
                   active && "text-ink",
                 )}
               >
@@ -81,7 +81,7 @@ export function Header() {
                 {active && (
                   <motion.span
                     layoutId="nav-active"
-                    className="absolute inset-x-3 -bottom-0.5 h-[2px] rounded-full bg-pastel-pink-deep"
+                    className="absolute inset-x-1 -bottom-0.5 xl:inset-x-3 h-[2px] rounded-full bg-pastel-pink-deep"
                   />
                 )}
               </Link>

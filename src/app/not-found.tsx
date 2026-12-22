@@ -16,7 +16,7 @@ export default function NotFound() {
           This table hasn&rsquo;t been set
         </h1>
         <p className="max-w-md text-ink-soft">
-          The page you&rsquo;re looking for doesn&rsquo;t exist — but there&rsquo;s
+          The page you&rsquo;re looking for doesn&rsquo;t exist, but there&rsquo;s
           always something warm on the menu.
         </p>
         <Button href="/">Back to the kitchen</Button>

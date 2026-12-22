@@ -28,8 +28,8 @@ export function FamilyMealsSection() {
                 </span>
               }
             />
-            <Button href="/family-meals" variant="secondary">
-              View Family Meals
+            <Button href="/family-trays" variant="secondary">
+              View Family Trays
             </Button>
           </div>
 

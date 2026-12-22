@@ -32,7 +32,7 @@ export function PreorderTeaser() {
               eyebrow="Plan ahead"
               eyebrowColor="blue"
               title="Pre-order your table's next meal"
-              description="Reserve today's menu or a family tray in advance — collection or delivery, on your schedule."
+              description="Reserve today's menu or a family tray in advance. Collection or delivery, on your schedule."
             />
             <Reveal delay={0.15}>
               <Button href="/pre-order" size="lg">
@@ -44,7 +44,7 @@ export function PreorderTeaser() {
           <div className="flex flex-col gap-4">
             {steps.map((step, i) => (
               <Reveal key={step.title} delay={i * 0.1}>
-                <div className="flex items-start gap-4 rounded-2xl bg-white/80 p-5 backdrop-blur-sm">
+                <div className="flex items-start gap-4 rounded-2xl bg-white/80 p-5">
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-pastel-blue-deep soft-shadow">
                     <step.icon size={20} />
                   </span>

@@ -1,0 +1,98 @@
+/* The bar runs under the tray from the middle of the first piece to the middle of the last,
+   so her face is always beneath the piece that is coming up. */
+.hungry {
+  --size: clamp(78px, 8.4vw, 112px);
+  padding: clamp(3.4rem, 7.5svh, 6rem) 0;
+  background: var(--color-pastel-yellow);
+  overflow: clip;
+}
+.hungry h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5.4vw, 4.6rem);
+  font-weight: 460;
+  font-variation-settings: "SOFT" 100, "opsz" 84;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.hungry-sub { margin-top: 0.9rem; font-size: clamp(1.1rem, 1.5vw, 1.35rem); }
+.hungry-tray {
+  display: block;
+  width: min(100%, 62rem);
+  height: auto;
+  margin-top: clamp(-0.6rem, -0.4vw, 0rem);
+  overflow: visible;
+}
+
+.hungry-rail {
+  position: relative;
+  width: min(81.9%, 50.8rem);
+  margin-top: clamp(0.2rem, 1vw, 0.9rem);
+}
+.hungry-end {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + var(--size) / 2 + 0.9rem);
+  font-weight: 600;
+  font-size: 1.05rem;
+  transform: translateY(-50%);
+}
+.hungry-end:last-child { right: auto; left: calc(100% + var(--size) / 2 + 0.9rem); }
+.hungry-track { position: relative; height: var(--size); }
+.hungry-track::before {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 7px) 0 auto;
+  height: 14px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--color-pastel-yellow-deep) calc(var(--h) * 100%), #fffdf8 0);
+}
+.hungry-track input {
+  position: absolute;
+  inset: 0 calc(var(--size) / -2);
+  width: calc(100% + var(--size));
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: grab;
+  touch-action: pan-y;
+  appearance: none;
+  background: none;
+}
+.hungry-track input:active { cursor: grabbing; }
+.hungry-track input::-webkit-slider-thumb { appearance: none; width: var(--size); height: var(--size); }
+.hungry-track input::-moz-range-thumb { width: var(--size); height: var(--size); border: 0; }
+.hungry-track .hungry-face {
+  position: absolute;
+  left: calc(var(--h) * 100%);
+  top: 50%;
+  width: var(--size);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -52%) rotate(calc(var(--lean, 0) * -13deg));
+}
+.hungry-track input:focus-visible + .hungry-face { outline: 3px solid var(--color-ink); outline-offset: 5px; }
+
+.hungry-line {
+  min-height: 3.6em; /* the longest one, so the button never moves */
+  margin: 0.7rem 0 1.4rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.7vw, 2.2rem);
+  font-variation-settings: "SOFT" 100, "opsz" 48;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+@media (max-width: 699px) { .hungry-line span { display: block; } } /* the count, then what she makes of it */
+@media (min-width: 700px) { .hungry-line { min-height: 1.2em; } }
+
+/* Where there is no room beside the bar, the two ends go under it. */
+@media (max-width: 1119px) {
+  .hungry-rail { margin-bottom: 1.6rem; }
+  .hungry-end,
+  .hungry-end:last-child { top: 100%; transform: none; }
+  .hungry-end { right: auto; left: calc(var(--size) / -2 + 0.5rem); }
+  .hungry-end:last-child { left: auto; right: calc(var(--size) / -2 + 0.5rem); }
+}
+@media (max-width: 699px) {
+  .hungry-tray { width: calc(100% + 1.8rem); max-width: none; margin-top: 0; }
+  .hungry-rail { width: calc(100% - var(--size) + 0.8rem); }
+}

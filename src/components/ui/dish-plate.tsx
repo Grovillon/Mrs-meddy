@@ -1,3 +1,4 @@
+import { DishArt, hasArt } from "@/components/dishes/dish-art";
 import { cn } from "@/lib/utils";
 
 const colorMap = {
@@ -7,10 +8,13 @@ const colorMap = {
   yellow: { base: "bg-pastel-yellow", deep: "bg-pastel-yellow-deep/40" },
 };
 
+/** The picture on a card: the dish in its own pan, on its own colour. */
 export function DishPlate({
+  slug,
   color = "yellow",
   className,
 }: {
+  slug?: string;
   color?: keyof typeof colorMap;
   className?: string;
 }) {
@@ -25,16 +29,22 @@ export function DishPlate({
       )}
       aria-hidden="true"
     >
-      <div className="absolute h-[130%] w-[130%] rounded-full border border-white/50" />
-      <div
-        className={cn(
-          "flex h-[68%] w-[68%] items-center justify-center rounded-full soft-shadow",
-          c.deep,
-        )}
-      >
-        <div className="h-[70%] w-[70%] rounded-full bg-white/70 backdrop-blur-sm" />
-      </div>
-      <div className="absolute inset-0 bg-gradient-to-t from-black/[0.04] via-transparent to-white/30" />
+      {slug && hasArt(slug) ? (
+        <DishArt slug={slug} open className="w-[84%] translate-y-[5%]" />
+      ) : (
+        <>
+          <div className="absolute h-[130%] w-[130%] rounded-full border border-white/50" />
+          <div
+            className={cn(
+              "flex h-[68%] w-[68%] items-center justify-center rounded-full soft-shadow",
+              c.deep,
+            )}
+          >
+            <div className="h-[70%] w-[70%] rounded-full bg-white/70 backdrop-blur-sm" />
+          </div>
+          <div className="absolute inset-0 bg-gradient-to-t from-black/[0.04] via-transparent to-white/30" />
+        </>
+      )}
     </div>
   );
 }

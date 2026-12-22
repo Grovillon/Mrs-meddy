@@ -37,7 +37,7 @@ export function Testimonials() {
                 </blockquote>
                 <figcaption className="text-sm">
                   <span className="font-semibold text-ink">{t.name}</span>
-                  <span className="text-ink-soft"> — {t.role}</span>
+                  <span className="text-ink-soft">, {t.role}</span>
                 </figcaption>
               </figure>
             </Reveal>

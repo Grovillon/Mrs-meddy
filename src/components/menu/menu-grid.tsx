@@ -32,7 +32,7 @@ export function MenuGrid() {
           onClick={() => setActive("all")}
         />
         {categories
-          .filter((c) => c.slug !== "greek-deli" && c.slug !== "family-trays")
+          .filter((c) => !c.href)
           .map((cat) => (
             <FilterPill
               key={cat.slug}
@@ -45,7 +45,7 @@ export function MenuGrid() {
 
       <motion.div
         layout
-        className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+        className="mt-8 grid grid-cols-1 gap-3 min-[20em]:grid-cols-2 sm:gap-6 lg:grid-cols-3"
       >
         {filtered.map((meal) => (
           <motion.div
@@ -72,7 +72,7 @@ export function MenuGrid() {
 
       {filtered.length === 0 && (
         <p className="py-16 text-center text-ink-soft">
-          Nothing in this category today — check back tomorrow.
+          Nothing in this category today. Check back tomorrow.
         </p>
       )}
     </div>

@@ -133,6 +133,11 @@ body {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+  /* Nothing waits to fade in: it is simply there. */
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 .text-balance {

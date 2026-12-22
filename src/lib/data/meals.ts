@@ -91,7 +91,7 @@ export const meals: Meal[] = [
     name: "Avgolemono Soup",
     greekName: "Αυγολέμονο",
     description:
-      "Egg-lemon chicken soup, silky and bright — the first thing grandmother makes when you're unwell.",
+      "Egg-lemon chicken soup, silky and bright, the first thing grandmother makes when you're unwell.",
     price: 7.5,
     categories: ["soups"],
     color: "yellow",
@@ -101,7 +101,7 @@ export const meals: Meal[] = [
     name: "Fasolada",
     greekName: "Φασολάδα",
     description:
-      "Greece's Sunday bean soup — white beans, carrots and tomato, simmered for hours.",
+      "Greece's Sunday bean soup: white beans, carrots and tomato, simmered for hours.",
     price: 7.0,
     categories: ["soups", "vegan"],
     color: "blue",

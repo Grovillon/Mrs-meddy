@@ -5,7 +5,7 @@ export const weeklyMenu: DayMenu[] = [
     day: "Monday",
     short: "Mon",
     meals: ["Moussaka", "Fasolada", "Spinach Pie"],
-    note: "The week starts the way it should — with a tray in the oven.",
+    note: "The week starts the way it should, with a tray in the oven.",
   },
   {
     day: "Tuesday",
@@ -32,7 +32,7 @@ export const weeklyMenu: DayMenu[] = [
     day: "Saturday",
     short: "Sat",
     meals: ["Moussaka", "Beef Stifado", "Galaktoboureko"],
-    note: "Our busiest table day — the whole family menu, out in full.",
+    note: "Our busiest table day. The whole family menu, out in full.",
   },
   {
     day: "Sunday",

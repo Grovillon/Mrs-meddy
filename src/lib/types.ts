@@ -5,7 +5,7 @@ export type CategorySlug =
   | "meat"
   | "family-trays"
   | "desserts"
-  | "greek-deli"
+  | "olive-oil"
   | "weekly-specials";
 
 export interface Category {
@@ -13,6 +13,8 @@ export interface Category {
   name: string;
   description: string;
   color: "blue" | "pink" | "green" | "yellow";
+  /** It has a page of its own, so it is not one of the menu's filters. */
+  href?: string;
 }
 
 export interface Meal {

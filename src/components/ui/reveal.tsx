@@ -24,7 +24,7 @@ export function Reveal({
 
   return (
     <Component
-      className={cn(className)}
+      className={cn("reveal", className)}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once, margin: "-80px" }}

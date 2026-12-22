@@ -1,0 +1,161 @@
+/* The dish window: the dish on its own colour, standing on the same cream worktop
+   as in the hero, and next to it what there is to know about it. */
+.dish-window {
+  width: min(63rem, calc(100vw - 3rem));
+  max-width: none;
+  max-height: min(47rem, calc(100dvh - 3rem));
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 2.25rem;
+  overflow: hidden;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  box-shadow: 0 30px 80px -20px rgb(var(--shadow-color) / 0.4);
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.22s, transform 0.42s cubic-bezier(0.2, 0.9, 0.3, 1), display 0.42s allow-discrete, overlay 0.42s allow-discrete;
+}
+.dish-window[open] { display: flex; opacity: 1; transform: none; }
+.dish-window::backdrop {
+  background: rgb(44 36 29 / 0.46);
+  opacity: 0;
+  transition: opacity 0.3s, display 0.42s allow-discrete, overlay 0.42s allow-discrete;
+}
+.dish-window[open]::backdrop { opacity: 1; }
+@starting-style {
+  .dish-window[open] { opacity: 0; transform: translateY(26px); }
+  .dish-window[open]::backdrop { opacity: 0; }
+}
+
+.dish-window-page {
+  display: grid;
+  grid-template-columns: 47% 1fr;
+  width: 100%;
+  min-height: 0;
+}
+.dish-window-close {
+  position: absolute;
+  z-index: 3;
+  top: 1.1rem;
+  right: 1.1rem;
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  border-radius: 50%;
+  background: var(--color-white);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.dish-window-close:hover { background: var(--color-pastel-yellow); }
+.dish-window-close:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
+
+.dish-window-picture {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 31rem;
+  padding: 7rem 1.6rem 3.4rem;
+}
+.dish-window-picture::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 7.4rem;
+  background: var(--color-cream);
+}
+.dish-window-picture .dish-art { position: relative; z-index: 1; }
+
+.dish-window-text {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-ink-faint) transparent;
+  margin: 1.4rem 0.5rem 0 0;
+  padding: 1rem 2.1rem 0 2.6rem;
+}
+.dish-window-greek { display: flex; flex-wrap: wrap; gap: 0 0.7rem; padding-right: 3rem; font-size: 0.95rem; color: var(--color-ink-soft); }
+.dish-window h2 {
+  margin-top: 0.2rem;
+  padding-right: 3rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 3.6vw, 3.1rem);
+  font-weight: 460;
+  font-variation-settings: "SOFT" 100, "opsz" 84;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.dish-window-what { margin-top: 0.9rem; font-size: 1.06rem; line-height: 1.55; text-wrap: pretty; }
+
+.dish-window-says { display: flex; align-items: center; gap: 0.9rem; margin: 1.3rem 0 1.4rem; }
+.dish-window-says .meddy { flex: none; width: 4.9rem; }
+.dish-window-says p {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-variation-settings: "SOFT" 100, "opsz" 48;
+  line-height: 1.25;
+  text-wrap: pretty;
+}
+.dish-window-says p span { display: inline-block; margin-right: 0.24em; }
+
+.dish-window dl { display: grid; gap: 1rem; font-size: 0.97rem; line-height: 1.5; }
+.dish-window dt { font-weight: 700; }
+.dish-window dd { text-wrap: pretty; }
+.dish-window dd em { display: block; font-style: normal; color: var(--color-ink-soft); }
+
+.dish-window-foot {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+  padding: 1.5rem 0 1.7rem;
+  background: linear-gradient(transparent, var(--color-cream) 1.1rem);
+}
+.dish-window-foot > span { font-family: var(--font-display); font-size: 1.7rem; }
+
+/* On a low laptop screen everything closes up a little, so that it still fits. */
+@media (min-width: 720px) and (max-height: 760px) {
+  .dish-window h2 { font-size: 2.45rem; }
+  .dish-window-what { margin-top: 0.7rem; line-height: 1.5; }
+  .dish-window-says { margin: 0.9rem 0 1rem; }
+  .dish-window dl { gap: 0.7rem; }
+  .dish-window-foot { padding: 1.1rem 0 1.2rem; }
+}
+
+/* On a phone it comes up from the bottom, under your thumb. */
+@media (max-width: 719px) {
+  .dish-window {
+    width: 100%;
+    max-height: 92dvh;
+    margin: auto 0 0;
+    border-radius: 2rem 2rem 0 0;
+    transform: translateY(60px);
+  }
+  @starting-style {
+    .dish-window[open] { transform: translateY(60px); }
+  }
+  .dish-window-page { display: block; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+  .dish-window-picture { min-height: 0; padding: 4.6rem 0 1.5rem; }
+  .dish-window-picture .dish-art { width: min(66vw, 19rem); }
+  .dish-window-picture::after { height: 3.4rem; }
+  .dish-window-text { overflow: visible; margin: 0; padding: 0.2rem 1.35rem 0; }
+  .dish-window-greek,
+  .dish-window h2 { padding-right: 0; }
+  .dish-window-foot { padding: 1.3rem 0 calc(1rem + env(safe-area-inset-bottom)); }
+}
+
+/* ---------- a dish's name anywhere on the site ---------- */
+.dish-link { text-align: left; cursor: pointer; }
+.dish-link:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; border-radius: 0.5rem; }
+.dish-link--whole::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.dish-link--whole:focus-visible { outline: none; }
+.dish-link--whole:focus-visible::after { outline: 3px solid var(--color-ink); outline-offset: -5px; border-radius: 2.25rem; }

@@ -1,0 +1,130 @@
+/* Meddy's kitchen. One unit is one pixel of the logo; --k says how big a unit is on
+   screen, so she and everything on her worktop stay in proportion at any size.
+   The worktop is the same cream as the page, so the rest of the site is laid on it. */
+.kitchen {
+  --h: clamp(620px, 100svh, min(1060px, 80vw)); /* a tall, narrow window does not get an empty wall */
+  --k: min(calc((var(--h) - 112px) / 1010), calc(100vw / 1960), 0.92px);
+  --base: 176;
+  --edge: 2rem;
+  position: relative;
+  height: var(--h);
+  margin-top: -5rem;
+  overflow: clip;
+  background: var(--color-pastel-pink);
+}
+.kitchen-table {
+  position: absolute;
+  inset: auto 0 0;
+  height: calc((var(--base) + 65) * var(--k));
+  background: var(--color-cream);
+}
+
+@media (min-width: 1024px) { .kitchen { --edge: 2.5rem; } }
+
+/* ---------- what she says ---------- */
+.kitchen-says {
+  position: absolute;
+  z-index: 3;
+  left: max(var(--edge), calc((100vw - 80rem) / 2 + 2.5rem)); /* in line with the rest of the page */
+  top: calc(5rem + clamp(12px, 5.5svh, 64px));
+  width: min(38vw, 34rem);
+}
+.kitchen-lines { display: grid; }
+.kitchen-lines > div {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.2s, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s 0.2s;
+}
+.kitchen-lines > [data-on="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0.08s, 0.08s, 0s;
+}
+.kitchen h1,
+.kitchen-name {
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, min(7.6vw, 13svh), 7.4rem);
+  font-weight: 460;
+  font-variation-settings: "SOFT" 100, "opsz" 84;
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+.kitchen-lines p:not(.kitchen-name) {
+  margin-top: 1.7rem;
+  max-width: 25.5rem;
+  font-size: clamp(1.05rem, 1.35vw, 1.3rem);
+  line-height: 1.5;
+  color: var(--color-ink);
+  text-wrap: pretty;
+}
+.kitchen-says > :last-child { margin-top: 1.7rem; }
+
+/* ---------- her, and what is on the worktop ---------- */
+.kitchen-stage {
+  position: absolute;
+  left: 61%;
+  bottom: 0;
+  width: 0;
+  height: 0;
+}
+.kitchen-stage > * {
+  position: absolute;
+  left: calc(var(--x) * var(--k));
+  bottom: calc(var(--y) * var(--k));
+  width: calc(var(--w) * var(--k));
+}
+.kitchen-cook { --x: -315; --y: var(--base); --w: 650; pointer-events: none; }
+
+.kitchen-dish {
+  cursor: pointer;
+  border-radius: 24px;
+  -webkit-tap-highlight-color: transparent;
+}
+.kitchen-dish:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; }
+.kitchen-dish--stifado { --x: -842; --y: calc(var(--base) - 72); --w: 440; }
+.kitchen-dish--gemista { --x: -528; --y: calc(var(--base) - 178); --w: 450; z-index: 2; }
+.kitchen-dish--moussaka { --x: 214; --y: calc(var(--base) - 176); --w: 505; z-index: 2; }
+
+/* Once, just after the page opens, the pot lets a little steam out: that is the invitation. */
+.kitchen-dish[data-peek="true"] .lid { transform: translate(7px, -20px) rotate(4deg); }
+.kitchen-dish[data-peek="true"] .steam path { animation: dish-steam 2.8s ease-in-out infinite; }
+
+/* ---------- phones and upright tablets: she speaks first, the worktop comes underneath ---------- */
+@media (max-width: 899px) {
+  .kitchen {
+    --k: min(calc(100vw / 970), max(calc((100svh - 482px) / 906), 0.38px));
+    --base: 124;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: min(calc(100svh - 80px), calc((var(--base) + 782) * var(--k) + 31rem));
+  }
+  .kitchen-says {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    padding: calc(5rem + clamp(8px, 2.4svh, 40px)) 1.25rem 0;
+  }
+  .kitchen h1,
+  .kitchen-name { font-size: clamp(3.1rem, min(16vw, 9svh), 6.2rem); }
+  .kitchen-lines p:not(.kitchen-name) { margin-top: 1rem; max-width: 31rem; }
+  .kitchen-says > :last-child { margin-top: 1.25rem; }
+  .kitchen-stage {
+    position: relative;
+    left: 50%;
+    height: calc((var(--base) + 782) * var(--k));
+    margin-top: auto;
+  }
+  .kitchen-cook { --x: -300; }
+  .kitchen-dish--stifado { --x: -462; --y: 68; --w: 326; }
+  .kitchen-dish--gemista { --x: -182; --y: 0; --w: 340; }
+  .kitchen-dish--moussaka { --x: 134; --y: 30; --w: 330; }
+}
+@media (min-width: 640px) and (max-width: 899px) {
+  .kitchen-says { padding-inline: 2rem; }
+}

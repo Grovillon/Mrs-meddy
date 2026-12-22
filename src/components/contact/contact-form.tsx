@@ -22,7 +22,7 @@ export function ContactForm() {
         <CheckCircle2 size={32} className="text-pastel-green-deep" />
         <h3 className="font-display text-xl text-ink">Message sent</h3>
         <p className="text-ink-soft">
-          Thank you — Mrs Meddy&rsquo;s team will get back to you shortly.
+          Thank you. Mrs Meddy&rsquo;s team will get back to you shortly.
         </p>
       </motion.div>
     );

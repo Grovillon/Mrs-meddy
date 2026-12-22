@@ -7,9 +7,9 @@ import { Button } from "@/components/ui/button";
 import { Mascot } from "@/components/mascot/mascot";
 
 export const metadata: Metadata = {
-  title: "About Us",
+  title: "Our story",
   description:
-    "The story of Mrs Meddy — a Greek family, recipes passed down through generations, and a kitchen that never took shortcuts.",
+    "The story of Mrs Meddy: a Greek family, recipes passed down through generations, and a kitchen that never took shortcuts.",
 };
 
 const milestones = [
@@ -23,7 +23,7 @@ const milestones = [
   },
   {
     year: "The kitchen today",
-    text: "A small kitchen, cooking daily in small batches — the same way it always did, just for more tables.",
+    text: "A small kitchen, cooking daily in small batches, the same way it always did, just for more tables.",
   },
 ];
 
@@ -34,7 +34,7 @@ export default function AboutPage() {
         eyebrow="Our story"
         color="pink"
         title="A Greek family kitchen, not a restaurant chain"
-        description="We didn't set out to build a food brand. We set out to keep a recipe box alive — and it turned into Mrs Meddy."
+        description="We didn't set out to build a food brand. We set out to keep a recipe box alive, and it turned into Mrs Meddy."
       />
 
       <section className="py-20 sm:py-28">
@@ -53,7 +53,7 @@ export default function AboutPage() {
             <Reveal delay={0.1}>
               <p className="text-balance text-base leading-relaxed text-ink-soft sm:text-lg">
                 Mrs Meddy is named after the woman who taught our family to
-                cook — the kind of cook who never measured anything, who
+                cook: the kind of cook who never measured anything, who
                 knew a dish was ready by smell, not by timer. Her moussaka.
                 Her stifado. Her Sunday table that somehow always had room
                 for one more chair.
@@ -62,7 +62,7 @@ export default function AboutPage() {
             <Reveal delay={0.15}>
               <p className="text-balance text-base leading-relaxed text-ink-soft sm:text-lg">
                 When she was no longer able to cook for everyone herself, the
-                family kept doing it her way — slowly, generously, without
+                family kept doing it her way: slowly, generously, without
                 shortcuts. Mrs Meddy is that kitchen, open every day, for
                 anyone who wants to feel like someone cooked for them.
               </p>

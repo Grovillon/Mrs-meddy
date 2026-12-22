@@ -27,7 +27,7 @@ const reasons = [
   {
     icon: CookingPot,
     title: "Small batch cooking",
-    description: "Cooked in trays, not vats — the way a kitchen should smell.",
+    description: "Cooked in trays, not vats, the way a kitchen should smell.",
     color: "blue",
   },
   {
@@ -72,7 +72,7 @@ export function WhyMrsMeddy() {
           eyebrowColor="green"
           align="center"
           title="Everything a home kitchen should be"
-          description="Not a marketing checklist — this is simply how the kitchen has always run."
+          description="Not a marketing checklist. This is simply how the kitchen has always run."
           className="mx-auto items-center text-center"
         />
 

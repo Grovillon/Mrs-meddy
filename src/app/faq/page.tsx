@@ -18,7 +18,7 @@ export default function FaqPage() {
         eyebrow="Good to know"
         color="blue"
         title="Frequently asked questions"
-        description="Everything we're usually asked — if yours isn't here, just get in touch."
+        description="Everything we're usually asked. If yours isn't here, just get in touch."
       />
 
       <section className="py-16 sm:py-20">
@@ -33,7 +33,7 @@ export default function FaqPage() {
               Still have a question?
             </h2>
             <p className="max-w-md text-ink-soft">
-              We&rsquo;re happy to help — reach out and someone from the kitchen
+              We&rsquo;re happy to help. Reach out and someone from the kitchen
               will get back to you.
             </p>
             <Button href="/contact">Contact us</Button>

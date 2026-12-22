@@ -48,7 +48,7 @@ export function Button({
 
   if (href) {
     return (
-      <motion.div {...motionProps} className="inline-block">
+      <motion.div {...motionProps} tabIndex={-1} className={cn("inline-block", /\bw-full\b/.test(className ?? "") && "w-full")}>
         <Link href={href} className={classes}>
           {children}
         </Link>

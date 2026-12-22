@@ -84,11 +84,11 @@ export function PreOrderForm() {
           <span className="font-semibold">Pre-order received</span>
         </span>
         <h2 className="font-display text-balance text-3xl text-ink">
-          Thank you — we&rsquo;ll start cooking
+          Thank you, we&rsquo;ll start cooking
         </h2>
         <p className="max-w-md text-ink-soft">
           Your {fulfilment} is set for {date} at {time}. We&rsquo;ll confirm
-          by email shortly — see you soon.
+          by email shortly. See you soon.
         </p>
       </motion.div>
     );
@@ -355,7 +355,7 @@ export function PreOrderForm() {
           </motion.button>
           <p className="mt-3 text-center text-xs text-ink-faint">
             Payment is collected on {fulfilment === "collection" ? "collection" : "delivery"}{" "}
-            for now — online checkout is coming soon.
+            for now. Online checkout is coming soon.
           </p>
         </div>
       </div>
