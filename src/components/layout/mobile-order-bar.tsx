@@ -3,8 +3,10 @@
 import { motion } from "framer-motion";
 import { UtensilsCrossed } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useTexts } from "@/lib/content/site-context";
 
 export function MobileOrderBar() {
+  const t = useTexts();
   return (
     <motion.div
       initial={{ y: 100, opacity: 0 }}
@@ -14,7 +16,7 @@ export function MobileOrderBar() {
     >
       <Button href="/pre-order" className="w-full" size="lg">
         <UtensilsCrossed size={18} />
-        Order Now
+        {t("nav.order")}
       </Button>
     </motion.div>
   );

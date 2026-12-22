@@ -32,6 +32,10 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# what is changed in the admin on this computer, while there is no Sanity
+/.content/
 
 # vercel
 .vercel

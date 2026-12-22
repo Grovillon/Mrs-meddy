@@ -1,7 +1,8 @@
 import { MapPin } from "lucide-react";
-import { siteConfig } from "@/lib/site-config";
+import { getContent } from "@/lib/content/read";
 
-export function MapPlaceholder() {
+export async function MapPlaceholder() {
+  const { place } = await getContent();
   return (
     <div className="relative flex h-64 w-full items-center justify-center overflow-hidden rounded-3xl bg-pastel-blue sm:h-80">
       <svg
@@ -20,10 +21,10 @@ export function MapPlaceholder() {
           <MapPin size={24} />
         </span>
         <p className="font-display text-lg text-ink">
-          {siteConfig.address.street}
+          {place.street}
         </p>
         <p className="text-sm text-ink-soft">
-          {siteConfig.address.city} {siteConfig.address.postcode}
+          {place.city} {place.postcode}
         </p>
       </div>
     </div>

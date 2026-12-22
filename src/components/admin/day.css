@@ -1,0 +1,123 @@
+/* The day's table: which day, what is on it, and everything that could be. */
+.day { width: 100%; max-width: 92rem; margin: 0 auto; }
+.day-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1.125rem; padding: 1.625rem var(--desk-side) 1rem; }
+.day-weeks { display: flex; gap: 0.25rem; align-items: center; margin-left: auto; font-weight: 500; }
+.day-weeks button { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; }
+.day-weeks button:hover:not(:disabled) { background: rgb(44 36 29 / 0.06); }
+.day-weeks button:disabled { opacity: 0.25; }
+
+/* ---------- the week ---------- */
+.day-strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.625rem; padding: 0 var(--desk-side); }
+.day-strip button { position: relative; display: block; width: 100%; height: 100%; padding: 0.6875rem 0.75rem 0.5625rem; border-radius: 1.25rem; background: var(--color-cream-deep); font-size: 0.875rem; text-align: left; }
+.day-strip button > span:first-child { display: flex; gap: 0.3125rem; align-items: center; }
+.day-strip abbr { font-weight: 600; text-decoration: none; }
+.day-strip b { font-weight: 400; }
+.day-strip em { margin-left: auto; font-size: 0.75rem; font-style: normal; color: var(--soft); }
+.day-strip-dishes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; margin-top: 0.3125rem; }
+.day-strip button[data-past] { opacity: 0.55; }
+.day-strip button[aria-current] { background: #fff; box-shadow: 0 0 0 2.5px var(--ink); opacity: 1; }
+.day-strip button[data-waiting]::after { content: ""; position: absolute; right: 0.5rem; bottom: 0.5rem; width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--color-pastel-yellow-deep); box-shadow: 0 0 0 2px #fff; }
+
+.day-cols { display: grid; grid-template-columns: minmax(0, 1fr) 26.875rem; gap: 1.625rem; align-items: start; padding: 1.375rem var(--desk-side) 0; }
+.day-left { position: sticky; top: 1.25rem; display: grid; gap: 1.25rem; }
+
+.day-write { display: none; }
+
+/* ---------- the table: a pink wall, and the dishes standing on its white edge ---------- */
+.day-table {
+  --wall: 13.875rem;
+  --over: 1.375rem;
+  display: grid;
+  overflow: hidden;
+  padding: 0 1.125rem 0.375rem;
+  border-radius: 1.875rem;
+  background: linear-gradient(var(--color-pastel-pink) 0 var(--wall), #fff 0);
+}
+.day-table[data-places="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)) 7.25rem; }
+.day-table[data-places="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)) 7.25rem; }
+.day-table[data-places="5"] { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.day-place { position: relative; padding: 0 0.25rem 1rem; text-align: center; }
+.day-place[draggable="false"] { cursor: grab; }
+.day-place[draggable="false"]:active { z-index: 3; cursor: grabbing; }
+.day-place-pic { display: flex; align-items: flex-end; justify-content: center; height: calc(var(--wall) + var(--over)); pointer-events: none; }
+.day-place-pic > * { flex: none; width: 116%; }
+.day-place > .desk-en { display: block; padding-top: 0.75rem; font-size: 1.125rem; line-height: 1.15; }
+.day-place small { display: block; margin-top: 0.25rem; font-size: 0.875rem; color: var(--soft); }
+.day-place em { margin-left: 0.5rem; padding: 0.125rem 0.5625rem; border-radius: 99px; background: var(--color-pastel-yellow); color: var(--ink); font-size: 0.75rem; font-style: normal; font-weight: 500; white-space: nowrap; }
+.day-remove { position: absolute; z-index: 2; top: 0.875rem; right: 0.25rem; display: grid; place-items: center; width: 2.125rem; height: 2.125rem; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgb(44 36 29 / 0.14); }
+/* A finger needs more than the eye does. */
+.day-remove::before { content: ""; position: absolute; inset: -0.375rem; }
+.day-remove:hover { background: var(--ink); color: #fff; }
+
+.day-place--empty button, .day-place--more button { display: flex; flex-direction: column; align-items: center; width: 100%; font-size: 0.875rem; font-weight: 500; }
+.day-place--empty svg, .day-place--more svg { box-sizing: content-box; margin-top: calc((var(--wall) - 4.625rem) / 2); padding: 1.375rem; border: 2px dashed rgb(44 36 29 / 0.4); border-radius: 50%; }
+.day-place--empty span, .day-place--more span { margin-top: calc((var(--wall) - 4.625rem) / 2 + 1rem); }
+.day-place button:hover svg { border-color: var(--ink); }
+
+/* ---------- everything there is ---------- */
+.day-picker { padding: 1.25rem 1.375rem 1.75rem; border-radius: 1.875rem; background: #fff; }
+.day-ask { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 2.75rem; }
+.day-ask h2:focus { outline: none; }
+.day-find { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--color-cream-deep); }
+.day-search { flex: 1; min-width: 0; min-height: 2.75rem; padding-block: 0.375rem; }
+.day-ask:has(.day-search) h2 span { display: none; }
+.day-pills { display: flex; flex-wrap: wrap; gap: 0.4375rem; margin: 0.75rem 0 1.25rem; }
+.day-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 0.875rem; }
+.day-tile { align-self: start; border-radius: 1rem; font-size: 0.84375rem; line-height: 1.18; text-align: center; }
+.day-tile-pic { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; border-radius: 1rem; transition: box-shadow 0.15s; }
+.day-tile-pic > :first-child { width: 88%; }
+.day-tile > .desk-en { display: block; padding: 0.4375rem 0.25rem 0; }
+.day-tile:hover .day-tile-pic { box-shadow: 0 0 0 2.5px rgb(44 36 29 / 0.25); }
+.day-tile[aria-pressed="true"] .day-tile-pic { box-shadow: 0 0 0 2.5px var(--ink); }
+.day-tile-pic b { position: absolute; top: -0.5rem; right: -0.5rem; display: grid; place-items: center; width: 1.625rem; height: 1.625rem; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 3px #fff; color: #fff; }
+
+@media (max-width: 75rem) {
+  .day-cols { grid-template-columns: minmax(0, 1fr) 21rem; }
+}
+
+@media (max-width: 60rem) {
+  .day { max-width: 44rem; }
+  .day-head { padding: 0.75rem 0.875rem 0; }
+  /* The strip right under it says which day it is. */
+  .day-head h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .day-head > p { display: none; }
+  .day-head > p:has(button) { display: block; order: 2; padding: 0 0.5rem; }
+  .day-weeks { width: 100%; justify-content: space-between; margin: 0; font-size: 0.875rem; }
+  .day-strip { gap: 0.25rem; padding: 0.125rem 0.875rem 0.75rem; }
+  .day-strip button { padding: 0.4375rem 0 0.5rem; border-radius: 0.9375rem; background: none; font-size: 0.78125rem; text-align: center; color: var(--soft); }
+  .day-strip button > span:first-child { display: block; }
+  .day-strip abbr { font-weight: 400; }
+  .day-strip b { display: block; font-size: 1.0625rem; font-weight: 600; line-height: 1.2; color: var(--ink); }
+  .day-strip em, .day-strip-dishes { display: none; }
+  .day-strip button[aria-current] { background: var(--ink); box-shadow: none; color: #e9dfcd; }
+  .day-strip button[aria-current] b { color: #fff; }
+  .day-strip button[data-waiting]::after { right: calc(50% - 0.25rem); bottom: -0.25rem; width: 0.5rem; height: 0.5rem; box-shadow: 0 0 0 2px var(--color-cream); }
+
+  .day-cols { grid-template-columns: minmax(0, 1fr); gap: 0.875rem; padding: 0; }
+  .day-left { position: static; gap: 0.875rem; }
+  .day-left .desk-field { margin: 0 0.875rem; }
+  /* On most days there is nothing to say, and what is under it matters more. */
+  .day-write { display: block; justify-self: start; margin: 0 1.25rem; padding: 0.125rem 0; font-size: 0.875rem; font-weight: 500; color: var(--soft); }
+  .day-write + .desk-field { display: none; }
+  .day-table { --wall: 7.5625rem; --over: 0.3125rem; margin: 0 0.875rem; padding: 0 0.375rem; border-radius: 1.5rem; }
+  .day-table[data-places] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .day-place { padding: 0 0 0.875rem; }
+  /* From the fourth on they stand on a second table, under the first. */
+  .day-place:nth-child(n + 4) .day-place-pic { background: linear-gradient(var(--color-pastel-pink) 0 var(--wall), #fff 0); }
+  .day-place-pic > * { width: 103%; }
+  .day-place > .desk-en { padding: 0.375rem 0.25rem 0; font-size: 0.875rem; line-height: 1.13; }
+  .day-place small { margin-top: 0.1875rem; font-size: 0.8125rem; }
+  .day-place em { display: block; width: fit-content; margin: 0.1875rem auto 0; }
+  .day-remove { top: 0.75rem; right: 0.375rem; width: 1.875rem; height: 1.875rem; }
+  .day-remove::before { inset: -0.5rem; }
+  .day-place--empty svg, .day-place--more svg { padding: 1rem; margin-top: calc((var(--wall) - 3.75rem) / 2); }
+  .day-place--empty span, .day-place--more span { margin-top: calc((var(--wall) - 3.75rem) / 2 + 0.25rem); }
+  /* The dishes to choose from are right underneath: only an empty table needs to say so. */
+  .day-place--more:not(:first-child) { display: none; }
+
+  .day-picker { padding: 0.9375rem 1rem 1.5rem; border-radius: 1.625rem 1.625rem 0 0; }
+  .day-ask h2 { font-size: 1.1875rem; }
+  .day-pills { flex-wrap: nowrap; margin: 0.6875rem -1rem 0.6875rem 0; padding: 0.125rem 1rem 0.25rem 0.125rem; overflow-x: auto; scrollbar-width: none; }
+  .day-tiles { grid-template-columns: repeat(auto-fill, minmax(6.25rem, 1fr)); gap: 0.875rem 0.75rem; }
+  .day-scope { width: 100%; }
+}

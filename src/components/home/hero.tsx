@@ -8,34 +8,22 @@ import { MeddyRig } from "@/components/meddy/rig";
 import { onPointerMove, pointer, pointerIdle } from "@/components/meddy/pointer";
 import { placeOf, prefersStill, useFrames } from "@/components/meddy/use-frames";
 import { Button } from "@/components/ui/button";
+import { useSite, useTexts } from "@/lib/content/site-context";
 import "./hero.css";
 
-/** What is on the worktop, left to right, and what she tells you about it. */
+/** What is on the worktop, left to right. What she tells you about it is in hero.<place> and hero.<place>.line. */
 const dishes = [
-  {
-    slug: "beef-stifado",
-    place: "stifado",
-    name: "Stifado",
-    line: "Beef stewed in red wine, with nearly as many little onions as meat.",
-  },
-  {
-    slug: "gemista",
-    place: "gemista",
-    name: "Gemista",
-    line: "Tomatoes and peppers full of herby rice. No meat, and nobody ever asks where it went.",
-  },
-  {
-    slug: "moussaka",
-    place: "moussaka",
-    name: "Moussaka",
-    line: "Aubergine, minced lamb and a good thick béchamel. Everybody wants the corner.",
-  },
+  { slug: "beef-stifado", place: "stifado" },
+  { slug: "gemista", place: "gemista" },
+  { slug: "moussaka", place: "moussaka" },
 ] as const;
 
 type Slug = (typeof dishes)[number]["slug"];
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 
 export function Hero() {
+  const t = useTexts();
+  const { dishes: onSite } = useSite();
   const openDish = useDishWindow();
   const scene = useRef<HTMLElement>(null);
   const cook = useRef<SVGSVGElement>(null);
@@ -62,6 +50,7 @@ export function Hero() {
   /* With a mouse the lid is already up when you click. A finger gets to see it lift first. */
   const touch = useRef(false);
   const choose = (slug: Slug, from: HTMLElement, wait: boolean) => {
+    if (t.editing) return show(open === slug ? null : slug); /* it stays up, so that its lines can be pressed */
     show(slug);
     clearTimeout(telling.current);
     if (!wait || prefersStill()) return openDish(slug, from);
@@ -117,21 +106,18 @@ export function Hero() {
       <div className="kitchen-says">
         <div className="kitchen-lines">
           <div data-on={!said}>
-            <h1 id="hero-title">You look hungry.</h1>
-            <p>
-              I&rsquo;m Meddy. I cook the food Greek families eat at home: a few dishes a day, in big pots and
-              deep trays. Go on, lift a lid.
-            </p>
+            <h1 id="hero-title">{t("hero.title")}</h1>
+            <p>{t("hero.text")}</p>
           </div>
           {dishes.map((dish) => (
             <div key={dish.slug} data-on={open === dish.slug} aria-hidden="true">
-              <p className="kitchen-name">{dish.name}.</p>
-              <p>{dish.line}</p>
+              <p className="kitchen-name">{t(`hero.${dish.place}`)}.</p>
+              <p>{t(`hero.${dish.place}.line`)}</p>
             </div>
           ))}
         </div>
         <Button href="/menu/today" size="lg">
-          See today&rsquo;s menu
+          {t("hero.button")}
         </Button>
       </div>
 
@@ -148,13 +134,13 @@ export function Hero() {
             className={`kitchen-dish kitchen-dish--${dish.place}`}
             data-open={open === dish.slug}
             data-peek={peek && !open && dish.slug === "beef-stifado"}
-            aria-haspopup="dialog"
-            aria-label={`${dish.name}. ${dish.line}`}
+            aria-haspopup={onSite.some(({ slug }) => slug === dish.slug) ? "dialog" : undefined}
+            aria-label={`${t.plain(`hero.${dish.place}`)}. ${t.plain(`hero.${dish.place}.line`)}`}
             onPointerDown={(e) => { touch.current = e.pointerType !== "mouse"; }}
-            onPointerEnter={(e) => e.pointerType === "mouse" && show(dish.slug)}
-            onPointerLeave={(e) => e.pointerType === "mouse" && hideSoon()}
-            onFocus={(e) => e.currentTarget.matches(":focus-visible") && show(dish.slug)}
-            onBlur={() => show(null)}
+            onPointerEnter={(e) => !t.editing && e.pointerType === "mouse" && show(dish.slug)}
+            onPointerLeave={(e) => !t.editing && e.pointerType === "mouse" && hideSoon()}
+            onFocus={(e) => !t.editing && e.currentTarget.matches(":focus-visible") && show(dish.slug)}
+            onBlur={() => !t.editing && show(null)}
             onClick={(e) => choose(dish.slug, e.currentTarget, e.detail > 0 && touch.current)}
           >
             <DishArt slug={dish.slug} />

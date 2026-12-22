@@ -1,0 +1,129 @@
+/* Everything about one dish. On the right, on white, what visitors will see. */
+.form { display: grid; grid-template-columns: minmax(0, 1fr) 33.75rem; width: 100%; max-width: 92rem; min-height: calc(100dvh - 4.375rem); margin: 0 auto; }
+.desk-screen:has(.form) { padding-bottom: 0; }
+.form-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1875rem; align-content: start; padding: 1.625rem 2.125rem 7.5rem var(--desk-side); }
+/* The white goes on to the edge of the window, however wide that is. */
+.form-show { padding: 1.875rem 2rem 7.5rem; background: #fff; box-shadow: 100vw 0 0 #fff; clip-path: inset(0 -100vw 0 0); }
+.form-head { display: flex; align-items: center; gap: 0.5rem; }
+.form-head h1 { font-size: 2.0625rem; line-height: 1.1; }
+.form-back { display: none; place-items: center; width: 2.5rem; height: 2.5rem; margin-left: -0.75rem; border-radius: 50%; }
+.form-back:hover { background: rgb(44 36 29 / 0.06); }
+.form-head--back .form-back { display: grid; }
+.form-step { margin-left: auto; font-size: 0.875rem; }
+.form:not([data-step]) .form-step { margin-left: 0.75rem; }
+.form[data-step] .form-step { display: none; }
+.form-none { display: grid; gap: 1rem; justify-items: center; padding: 18vh 1.5rem; text-align: center; }
+
+/* ---------- the photo ---------- */
+.shot { display: grid; grid-template-columns: 14.125rem minmax(0, 1fr); gap: 1.5rem; align-items: center; }
+.shot-frame { --d: 9.125rem; display: grid; place-items: center; height: 11.875rem; border-radius: 1.625rem; transition: background-color 0.3s; }
+.shot-frame > .dish-art { width: 84%; }
+.shot-frame > .photo-plate { width: calc(var(--d) / 0.6); }
+/* The same plate as everywhere on the site (photo-plate.css), only that the photo in it can be moved. */
+.shot-plate { display: block; width: var(--d); aspect-ratio: 1; padding: calc(var(--d) * 0.0283); border-radius: 50%; background: #fffdf8; box-shadow: 0 0 0 calc(var(--d) * 0.0167) var(--color-pastel-yellow-deep), 0 calc(var(--d) * 0.0567) 0 calc(var(--d) * 0.0067) rgb(44 36 29 / 0.1); }
+.shot-round { position: relative; display: block; overflow: hidden; width: 100%; height: 100%; border-radius: 50%; cursor: grab; touch-action: none; }
+.shot-round:active { cursor: grabbing; }
+.shot-round img { position: absolute; max-width: none; height: auto; user-select: none; -webkit-user-drag: none; }
+.shot-empty { display: grid; justify-items: center; align-content: center; gap: 0.375rem; width: var(--d); height: var(--d); padding: 1rem; border: 2px dashed rgb(44 36 29 / 0.4); border-radius: 50%; font-size: 0.875rem; font-weight: 500; line-height: 1.25; }
+.shot-empty:hover { border-color: var(--ink); }
+.shot-side { min-width: 0; }
+.shot-side > .desk-label { margin-bottom: 0.1875rem; }
+.shot-side > p { margin: 0; font-size: 0.875rem; }
+.shot-side > .desk-seg { margin-top: 0.75rem; font-size: 0.8125rem; }
+.shot-side > .desk-seg label { padding: 0.375rem 0.75rem; }
+.shot-zoom { display: flex; gap: 0.75rem; align-items: center; margin: 0.75rem 0; font-size: 0.8125rem; color: var(--soft); }
+.shot-zoom input { flex: 1; min-width: 0; height: 1.5rem; border-radius: 99px; appearance: none; background: none; cursor: pointer; }
+.shot-zoom input::-webkit-slider-runnable-track { height: 4px; border-radius: 99px; background: rgb(44 36 29 / 0.16); }
+.shot-zoom input::-moz-range-track { height: 4px; border-radius: 99px; background: rgb(44 36 29 / 0.16); }
+.shot-zoom input::-webkit-slider-thumb { width: var(--thumb, 1.25rem); height: var(--thumb, 1.25rem); margin-top: calc(2px - var(--thumb, 1.25rem) / 2); border-radius: 50%; appearance: none; background: var(--ink); }
+.shot-zoom input::-moz-range-thumb { width: var(--thumb, 1.25rem); height: var(--thumb, 1.25rem); border: 0; border-radius: 50%; background: var(--ink); }
+.shot-acts { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: center; justify-content: space-between; margin-top: 0.75rem; }
+.shot-acts .desk-btn { min-height: 2.625rem; padding-inline: 1.1875rem; font-size: 0.90625rem; }
+.shot-dots { --dot: 1.75rem; display: flex; gap: 0.5625rem; align-items: center; }
+.shot-dots span { margin-right: 0.125rem; font-size: 0.875rem; color: var(--soft); }
+.shot-dots label { position: relative; width: var(--dot); height: var(--dot); border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(44 36 29 / 0.12); }
+.shot-dots label:has(input:checked) { box-shadow: 0 0 0 2.5px var(--color-cream), 0 0 0 4.5px var(--ink); }
+.shot-dots input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+
+/* ---------- the words ---------- */
+.form-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1875rem; }
+.form-row { display: grid; grid-template-columns: 1.15fr 1.15fr 0.6fr; gap: 0.875rem; align-items: end; }
+.form-more { padding-top: 0.9375rem; border-top: 1px solid var(--line); font-size: 0.90625rem; }
+.form-more summary { display: flex; flex-wrap: wrap; gap: 0 0.625rem; align-items: center; padding: 0.25rem 1.75rem 0.25rem 0; position: relative; list-style: none; cursor: pointer; }
+.form-more summary::-webkit-details-marker { display: none; }
+.form-more summary b { font-weight: 600; }
+.form-more summary svg { position: absolute; right: 0; top: 50%; translate: 0 -50%; transition: rotate 0.2s; }
+.form-more[open] summary svg { rotate: 180deg; }
+.form-more > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1875rem; padding-top: 1.125rem; font-size: 0.9375rem; }
+.form-drop { font-size: 0.875rem; }
+.form-drop .desk-link { font-weight: 500; }
+.form-drop .desk-link + .desk-link { margin-left: 0.75rem; }
+
+/* ---------- as visitors will see it ---------- */
+.as-on-site { font: 400 1rem/1.5 var(--font-body), sans-serif; color: var(--color-ink); }
+.form-show h2 { margin-bottom: 1.25rem; }
+.form-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.125rem; }
+.form-cards--trays { grid-template-columns: minmax(0, 1fr); }
+.form-phone h2 { margin: 1.625rem 0 0.8125rem; font-size: 1.0625rem; }
+.form-cards--phone { width: 21.875rem; max-width: 100%; gap: 0.75rem; }
+.form-day { display: none; }
+.form-table { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0.5rem; align-items: end; padding: 1rem 1rem 0.875rem; border-radius: 1.5rem; background: linear-gradient(var(--color-pastel-pink) 0 76%, #fff 76%); }
+
+.form-next, .form-again { display: none; }
+
+@media (max-width: 75rem) {
+  .form { grid-template-columns: minmax(0, 1fr) 24rem; }
+  .form-show { padding-inline: 1.375rem; }
+}
+
+@media (max-width: 60rem) {
+  /* One thing at a time: the tabs come back when it is done. */
+  .desk:has(.form) .desk-top, .desk-screen:has(.form) .desk-out--end { display: none; }
+  .form { display: block; max-width: 44rem; min-height: 0; }
+  .form-main { gap: 0; padding: 0; }
+  .form-show { padding: 1.5rem var(--desk-side) 9rem; background: none; box-shadow: none; clip-path: none; }
+  .form-head { height: 4.25rem; gap: 0.375rem; padding: 0.75rem 1.375rem 0.75rem 0.75rem; }
+  .form-head h1 { overflow: hidden; font-size: 1.25rem; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
+  .form-back { display: grid; margin: 0; }
+  .form[data-step] .form-step { display: block; }
+
+  .shot { display: block; }
+  .shot-frame { --d: min(18.25rem, 74vw); height: min(25rem, 92vw); margin: 0.25rem 0.875rem 0; border-radius: 1.75rem; }
+  .shot-frame > .dish-art { width: 88%; }
+  .shot-side { padding: 1rem 1.5rem 0; }
+  .shot-side > .desk-label { display: none; }
+  .shot-side > p, .shot-side > .desk-seg { text-align: center; }
+  .shot-side > .desk-seg { display: flex; }
+  .shot-zoom { --thumb: 1.625rem; gap: 0.875rem; margin: 1.125rem 0; font-size: 0.875rem; }
+  .shot-zoom input { height: 2.25rem; }
+  .shot-acts { margin-top: 1.125rem; }
+  .shot-dots { --dot: 2.375rem; gap: 0.875rem; width: 100%; }
+  .shot-dots span { margin-right: auto; }
+  .form[data-step] .shot-acts .desk-btn { display: none; }
+
+  .form-fields { gap: 1.125rem; padding: 0.375rem var(--desk-side) 0; }
+  .form:not([data-step]) .form-fields { padding-top: 1.75rem; }
+  .form-row { grid-template-columns: 1.5fr 1fr; gap: 1.125rem 0.625rem; }
+  .form-row > :first-child { grid-column: 1 / -1; }
+  .form-drop { padding: 1.25rem var(--desk-side) 0; }
+
+  /* The three steps. */
+  .form[data-step="1"] :is(.form-fields, .form-show), .form[data-step="2"] :is(.shot, .form-show), .form[data-step="3"] :is(.shot, .form-fields, .form-drop) { display: none; }
+  .form[data-step="1"], .form[data-step="2"] { padding-bottom: 7.5rem; }
+  .form[data-step="3"] .form-show { padding-top: 0.625rem; padding-bottom: 13rem; }
+  .form-show h2 { margin-bottom: 1.125rem; }
+  .form-phone { display: none; }
+  .form-day { display: block; }
+  .form-day h2 { margin: 1.75rem 0 0.75rem; }
+  .form-cards { gap: 0.75rem; }
+  .form-cards--trays { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .form-bar { flex-wrap: wrap; gap: 0.625rem; padding: 1rem var(--desk-side) calc(1.25rem + env(safe-area-inset-bottom)); }
+  .form-bar .desk-btn { flex: 1; min-height: 3.375rem; padding-inline: 0.625rem; }
+  .form-bar .desk-dot, .form-bar .desk-bar-what[data-quiet] { display: none; }
+  .form-bar .desk-bar-what { flex: 1 0 100%; }
+  .form-bar[data-step="1"] :is(.form-next, .form-again), .form-bar[data-step="2"] .form-next { display: inline-flex; }
+  .form-bar:is([data-step="1"], [data-step="2"]) :is(.form-hide, .form-go, .desk-bar-what) { display: none; }
+  .form-bar[data-step="3"] :is(.form-hide, .form-go) { flex: 1 0 100%; }
+  .form-bar[data-step="3"] .form-hide { order: 2; min-height: 2.625rem; margin-top: -0.375rem; background: none; box-shadow: none; }
+}

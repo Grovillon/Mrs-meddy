@@ -3,19 +3,22 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
-import type { FaqItem } from "@/lib/types";
+import { useTexts } from "@/lib/content/site-context";
 import { cn } from "@/lib/utils";
 
+type FaqItem = { id: string; question: React.ReactNode; answer: React.ReactNode };
+
 export function FaqAccordion({ items }: { items: FaqItem[] }) {
+  const { editing } = useTexts();
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
     <div className="flex flex-col gap-3">
       {items.map((item, i) => {
-        const open = openIndex === i;
+        const open = editing || openIndex === i;
         return (
           <div
-            key={item.question}
+            key={item.id}
             className="overflow-hidden rounded-3xl bg-white soft-shadow"
           >
             <button

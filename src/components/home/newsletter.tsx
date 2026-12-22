@@ -4,10 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Send, CheckCircle2 } from "lucide-react";
 import { Container } from "@/components/ui/container";
+import { useTexts } from "@/lib/content/site-context";
 import { MorningNote } from "./morning-note";
 import "./newsletter.css";
 
 export function Newsletter() {
+  const t = useTexts();
   const [status, setStatus] = useState<"idle" | "submitted">("idle");
   const field = useRef<HTMLInputElement>(null);
   const answer = useRef<HTMLDivElement>(null);
@@ -36,15 +38,13 @@ export function Newsletter() {
         <div className="news-panel rounded-4xl bg-pastel-pink px-6 py-14 sm:px-14 sm:py-16">
           <div className="news-says max-w-lg">
             <span className="text-xs font-semibold uppercase tracking-[0.22em] news-line">
-              Never miss a moussaka
+              {t("news.eyebrow")}
             </span>
             <h2 id="news-title" className="mt-3 font-display text-balance text-3xl leading-[1.1] text-ink sm:text-4xl">
-              Get today&rsquo;s menu in your inbox
+              {t("news.title")}
             </h2>
             <p className="mt-4 text-balance leading-relaxed text-ink-soft">
-              Every morning, a short note with what&rsquo;s cooking that
-              day. No&nbsp;spam, just the menu and the occasional story from
-              the kitchen.
+              {t("news.text")}
             </p>
 
             <form
@@ -77,12 +77,12 @@ export function Newsletter() {
                 {status === "submitted" ? (
                   <>
                     <CheckCircle2 size={18} />
-                    <span>Subscribed</span>
+                    <span>{t("news.done")}</span>
                   </>
                 ) : (
                   <>
                     <Send size={16} />
-                    <span>Subscribe</span>
+                    <span>{t("news.button")}</span>
                   </>
                 )}
               </motion.button>
@@ -94,7 +94,7 @@ export function Newsletter() {
                   animate={{ opacity: 1, y: 0 }}
                   className="mt-3 text-balance text-sm text-ink-soft"
                 >
-                  Thank you. Mrs Meddy will see you in the morning. 🍋
+                  {t("news.thanks")}
                 </motion.p>
               )}
             </div>

@@ -8,18 +8,12 @@ import { pointer, pointerIdle } from "@/components/meddy/pointer";
 import { aboveTheBar, placeOf, prefersStill, useFrames } from "@/components/meddy/use-frames";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import { useTexts } from "@/lib/content/site-context";
 import { sentences } from "@/lib/utils";
 import "./how-hungry.css";
 
 /** What she says to each amount, from one piece to the whole tray. */
-const lines = [
-  "One piece. Sit down for it, at least.",
-  "Two. One for now, one for the fridge.",
-  "Half the tray. Now we’re talking.",
-  "Four. You’ll tell people they were for sharing.",
-  "You’ve left one piece. How very British.",
-  "The whole tray. I’ll get the door.",
-];
+const lines = ["hungry.1", "hungry.2", "hungry.3", "hungry.4", "hungry.5", "hungry.6"] as const;
 
 const PER_PIECE = 20;
 const STEPS = PER_PIECE * (PIECES - 1); /* twenty to a piece, so her face slides instead of jumping */
@@ -27,6 +21,7 @@ const START = 20;
 const piecesAt = (value: number) => 1 + Math.round((value / STEPS) * (PIECES - 1));
 
 export function HowHungry() {
+  const t = useTexts();
   const section = useRef<HTMLElement>(null);
   const rail = useRef<HTMLDivElement>(null);
   const range = useRef<HTMLInputElement>(null);
@@ -114,11 +109,11 @@ export function HowHungry() {
   return (
     <section ref={section} className="hungry" aria-labelledby="hungry-title">
       <Container className="flex flex-col items-center text-center">
-        <h2 id="hungry-title">How hungry are you?</h2>
-        <p className="hungry-sub">One portion or the whole tray?</p>
+        <h2 id="hungry-title">{t("hungry.title")}</h2>
+        <p className="hungry-sub">{t("hungry.text")}</p>
         <BigTray taken={taken} className="hungry-tray" />
         <div ref={rail} className="hungry-rail" style={{ "--h": START / STEPS } as React.CSSProperties}>
-          <span className="hungry-end">Peckish</span>
+          <span className="hungry-end">{t("hungry.from")}</span>
           <div className="hungry-track">
             <input
               ref={range}
@@ -128,7 +123,7 @@ export function HowHungry() {
               step={1}
               defaultValue={START}
               aria-labelledby="hungry-title"
-              aria-valuetext={line}
+              aria-valuetext={t.plain(line)}
               onInput={(e) => { move(Number(e.currentTarget.value)); wake.current(); }}
               onKeyDown={(e) => {
                 const by = { ArrowRight: PER_PIECE, ArrowUp: PER_PIECE, ArrowLeft: -PER_PIECE, ArrowDown: -PER_PIECE }[e.key];
@@ -139,13 +134,13 @@ export function HowHungry() {
             />
             <Meddy ref={face} pose="face" className="hungry-face" />
           </div>
-          <span className="hungry-end">Starving</span>
+          <span className="hungry-end">{t("hungry.to")}</span>
         </div>
         <p className="hungry-line">
-          {sentences(line).map((part) => <span key={part}>{part} </span>)}
+          {t(line, (text) => sentences(text).map((part) => <span key={part}>{part} </span>))}
         </p>
         <Button href={tray ? "/family-trays" : "/menu"} size="lg" className="min-w-60">
-          {tray ? "See the family trays" : "See the menu"}
+          {t(tray ? "hungry.trays" : "hungry.menu")}
         </Button>
       </Container>
     </section>

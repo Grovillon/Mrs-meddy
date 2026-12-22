@@ -10,11 +10,8 @@ import { Meddy } from "@/components/meddy/meddy";
 import { MeddyRig } from "@/components/meddy/rig";
 import { useFrames, useStill } from "@/components/meddy/use-frames";
 import { Container } from "@/components/ui/container";
+import { useTexts } from "@/lib/content/site-context";
 import { useScrollProgress } from "@/lib/use-scroll-progress";
-
-const LINE_1 = "Round and round the whisk goes.";
-const LINE_2 = "The same way it always has.";
-const LINE_3 = "No shortcuts. No rushing. Just time.";
 
 /** How many times the whisk goes round the bowl from the top of the section to the bottom. */
 const TURNS = 8;
@@ -63,6 +60,7 @@ function Stirring({ progress }: { progress?: MotionValue<number> }) {
 }
 
 export function StirStory() {
+  const t = useTexts();
   const ref = useRef<HTMLDivElement>(null);
   const still = useStill();
 
@@ -78,13 +76,13 @@ export function StirStory() {
       <section className="bg-pastel-blue/30 py-24">
         <Container className="flex flex-col items-center gap-8 text-center">
           <span className="text-xs font-semibold uppercase tracking-[0.22em] text-pastel-blue-deep">
-            Same recipe, every time
+            {t("stir.eyebrow")}
           </span>
           <Stirring />
           <div className="flex max-w-lg flex-col gap-2">
-            <p className="font-display text-2xl text-ink sm:text-3xl">{LINE_1}</p>
-            <p className="font-display text-2xl text-ink sm:text-3xl">{LINE_2}</p>
-            <p className="font-display text-2xl text-ink sm:text-3xl">{LINE_3}</p>
+            <p className="font-display text-2xl text-ink sm:text-3xl">{t("stir.1")}</p>
+            <p className="font-display text-2xl text-ink sm:text-3xl">{t("stir.2")}</p>
+            <p className="font-display text-2xl text-ink sm:text-3xl">{t("stir.3")}</p>
           </div>
         </Container>
       </section>
@@ -109,7 +107,7 @@ export function StirStory() {
 
         <Container className="flex flex-col items-center gap-10 text-center">
           <span className="text-xs font-semibold uppercase tracking-[0.22em] text-pastel-blue-deep">
-            Same recipe, every time
+            {t("stir.eyebrow")}
           </span>
 
           <Stirring progress={scrollYProgress} />
@@ -119,19 +117,19 @@ export function StirStory() {
               style={{ opacity: line1Opacity }}
               className="absolute inset-x-0 text-balance font-display text-2xl text-ink sm:text-3xl"
             >
-              {LINE_1}
+              {t("stir.1")}
             </motion.p>
             <motion.p
               style={{ opacity: line2Opacity }}
               className="absolute inset-x-0 text-balance font-display text-2xl text-ink sm:text-3xl"
             >
-              {LINE_2}
+              {t("stir.2")}
             </motion.p>
             <motion.p
               style={{ opacity: line3Opacity }}
               className="absolute inset-x-0 text-balance font-display text-2xl text-ink sm:text-3xl"
             >
-              {LINE_3}
+              {t("stir.3")}
             </motion.p>
           </div>
         </Container>

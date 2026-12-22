@@ -1,4 +1,4 @@
-import { DishArt, hasArt } from "@/components/dishes/dish-art";
+import { DishPicture } from "@/components/dishes/dish-art";
 import { cn } from "@/lib/utils";
 
 const colorMap = {
@@ -11,10 +11,12 @@ const colorMap = {
 /** The picture on a card: the dish in its own pan, on its own colour. */
 export function DishPlate({
   slug,
+  photo,
   color = "yellow",
   className,
 }: {
   slug?: string;
+  photo?: string;
   color?: keyof typeof colorMap;
   className?: string;
 }) {
@@ -29,8 +31,8 @@ export function DishPlate({
       )}
       aria-hidden="true"
     >
-      {slug && hasArt(slug) ? (
-        <DishArt slug={slug} open className="w-[84%] translate-y-[5%]" />
+      {slug ? (
+        <DishPicture slug={slug} photo={photo} color={color} open className="w-[84%] translate-y-[5%]" />
       ) : (
         <>
           <div className="absolute h-[130%] w-[130%] rounded-full border border-white/50" />

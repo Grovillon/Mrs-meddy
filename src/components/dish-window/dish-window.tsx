@@ -3,28 +3,30 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Plus, X } from "lucide-react";
-import { DishArt } from "@/components/dishes/dish-art";
+import { DishPicture } from "@/components/dishes/dish-art";
 import { Meddy } from "@/components/meddy/meddy";
 import { MeddyRig } from "@/components/meddy/rig";
 import { prefersStill, useFrames } from "@/components/meddy/use-frames";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/lib/cart-context";
-import { findDish } from "@/lib/data/dish-details";
+import { isOil } from "@/lib/content/site";
+import { useDish, useSite, useTexts } from "@/lib/content/site-context";
 import { cn, formatPrice, sentences } from "@/lib/utils";
 import "./dish-window.css";
 
 /** `from` is what was pressed: focus goes back to it when the window closes. */
 type OpenDish = (slug: string, from?: HTMLElement | null) => void;
-const DishWindowContext = createContext<OpenDish>(() => {});
+export const DishWindowContext = createContext<OpenDish>(() => {});
 
 /** Choose a dish anywhere on the site and its window opens over the page you are on. */
 export const useDishWindow = () => useContext(DishWindowContext);
 
 export function DishWindowProvider({ children }: { children: React.ReactNode }) {
+  const { dishes } = useSite();
   const [asked, setAsked] = useState<{ slug: string; from?: HTMLElement | null } | null>(null);
   const open = useCallback<OpenDish>((slug, from) => {
-    if (findDish(slug)) setAsked({ slug, from });
-  }, []);
+    if (dishes.some((dish) => dish.slug === slug)) setAsked({ slug, from });
+  }, [dishes]);
   return (
     <DishWindowContext.Provider value={open}>
       {children}
@@ -59,13 +61,14 @@ function DishWindow({ asked }: { asked: { slug: string; from?: HTMLElement | nul
   const dialog = useRef<HTMLDialogElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
   const face = useRef<SVGSVGElement>(null);
-  const rig = useRef<MeddyRig | null>(null);
+  const rig = useRef<{ face: SVGSVGElement; her: MeddyRig } | null>(null);
   /** Seconds left of looking at the dish. Counted in her own time: a slow phone may draw the window late. */
   const looking = useRef(0);
   const pressedOutside = useRef(false);
   const [lifted, setLifted] = useState(false);
   const pathname = usePathname();
-  const dish = asked && findDish(asked.slug);
+  const t = useTexts();
+  const dish = useDish(asked?.slug);
 
   /* The browser's own dialog keeps the keyboard inside, closes on Escape
      (and on the back gesture on Android) and sits above everything else. */
@@ -81,10 +84,11 @@ function DishWindow({ asked }: { asked: { slug: string; from?: HTMLElement | nul
     root.style.paddingRight = gap ? `${gap}px` : "";
     looking.current = 1.3;
 
-    if (face.current && !rig.current) rig.current = new MeddyRig(face.current);
+    /* A dish she has nothing to say about does not show her: the next one draws her afresh. */
+    if (face.current && rig.current?.face !== face.current) rig.current = { face: face.current, her: new MeddyRig(face.current) };
     const still = prefersStill();
-    if (still) rig.current?.freeze();
-    else rig.current?.openEyes(looking.current); /* to see what you picked */
+    if (still) rig.current?.her.freeze();
+    else rig.current?.her.openEyes(looking.current); /* to see what you picked */
     const lift = setTimeout(() => setLifted(true), still ? 0 : 380);
 
     const closed = () => {
@@ -102,7 +106,7 @@ function DishWindow({ asked }: { asked: { slug: string; from?: HTMLElement | nul
 
   /* She looks at the dish while it opens, then at you. */
   useFrames(dialog, (dt) => {
-    const her = rig.current;
+    const her = rig.current?.her;
     if (!her) return;
     const above = window.innerWidth < 720; /* on a phone the dish is over her, not beside her */
     looking.current -= dt;
@@ -128,7 +132,7 @@ function DishWindow({ asked }: { asked: { slug: string; from?: HTMLElement | nul
           </button>
           <div ref={scroller} className="dish-window-page">
             <div className="dish-window-picture" data-open={lifted} style={{ background: `var(--color-pastel-${dish.color})` }}>
-              <DishArt key={dish.slug} slug={dish.slug} />
+              <DishPicture key={dish.slug} slug={dish.slug} photo={dish.photo} color={dish.color} />
             </div>
 
             <div className="dish-window-text">
@@ -141,28 +145,30 @@ function DishWindow({ asked }: { asked: { slug: string; from?: HTMLElement | nul
               <h2 id="dish-window-name">{dish.name}</h2>
               <p className="dish-window-what">{dish.description}</p>
 
-              <div className="dish-window-says">
-                <Meddy ref={face} pose="face" />
-                <p>{sentences(dish.line).map((part) => <span key={part}>{part} </span>)}</p>
-              </div>
+              {dish.line && (
+                <div className="dish-window-says">
+                  <Meddy ref={face} pose="face" />
+                  <p>{sentences(dish.line).map((part) => <span key={part}>{part} </span>)}</p>
+                </div>
+              )}
 
               <dl>
                 {(dish.ingredients || dish.usual) && (
                   <div>
-                    <dt>{dish.ingredients ? "Made with" : "Usually made with"}</dt>
+                    <dt>{t(dish.ingredients ? "window.made" : "window.usual")}</dt>
                     <dd>
                       {dish.ingredients ?? dish.usual}
-                      {!dish.ingredients && <em>That&rsquo;s the usual way in Greece. Our own recipe is still to be confirmed.</em>}
+                      {!dish.ingredients && <em>{t("window.usual.note")}</em>}
                     </dd>
                   </div>
                 )}
                 <div>
-                  <dt>Allergens</dt>
-                  <dd>{dish.allergens ?? "Still to be confirmed. If you have an allergy, please don’t go by this page."}</dd>
+                  <dt>{t("window.allergens")}</dt>
+                  <dd>{dish.allergens ?? t("window.allergens.none")}</dd>
                 </div>
                 <div>
-                  <dt>{dish.kind === "oil" ? "Size" : "Portion"}</dt>
-                  <dd>{dish.portion ?? "Still to be confirmed."}</dd>
+                  <dt>{t(isOil(dish) ? "window.size" : "window.portion")}</dt>
+                  <dd>{dish.portion ?? t("window.portion.none")}</dd>
                 </div>
               </dl>
 
@@ -176,7 +182,7 @@ function DishWindow({ asked }: { asked: { slug: string; from?: HTMLElement | nul
                   }}
                 >
                   <Plus size={18} aria-hidden="true" />
-                  Add to basket
+                  {t("menu.add")}
                 </Button>
               </div>
             </div>

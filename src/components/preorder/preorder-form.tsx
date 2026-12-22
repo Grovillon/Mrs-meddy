@@ -3,8 +3,8 @@
 import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Minus, Plus, Truck, Store, CheckCircle2 } from "lucide-react";
-import { meals } from "@/lib/data/meals";
-import { familyTrays } from "@/lib/data/family-trays";
+import { isOil, isTray } from "@/lib/content/site";
+import { useSite, useTexts } from "@/lib/content/site-context";
 import { generateTimeSlots, todayISODate } from "@/lib/time-slots";
 import { formatPrice, cn } from "@/lib/utils";
 import { Mascot } from "@/components/mascot/mascot";
@@ -20,6 +20,8 @@ interface SelectedItem {
 const timeSlots = generateTimeSlots();
 
 export function PreOrderForm() {
+  const t = useTexts();
+  const { dishes } = useSite();
   const [fulfilment, setFulfilment] = useState<FulfilmentType>("collection");
   const [date, setDate] = useState(todayISODate());
   const [time, setTime] = useState(timeSlots[2]);
@@ -29,19 +31,16 @@ export function PreOrderForm() {
 
   const catalogue = useMemo(
     () => [
-      ...meals.map((m) => ({ slug: m.slug, name: m.name, price: m.price, group: "Meals" })),
-      ...familyTrays.map((t) => ({ slug: t.slug, name: t.name, price: t.price, group: "Family Trays" })),
+      ...dishes.filter((dish) => !isTray(dish) && !isOil(dish)).map(({ slug, name, price }) => ({ slug, name, price, group: "order.meals" as const })),
+      ...dishes.filter(isTray).map(({ slug, name, price }) => ({ slug, name, price, group: "order.trays" as const })),
     ],
-    [],
+    [dishes],
   );
 
   const grouped = useMemo(() => {
-    const groups: Record<string, typeof catalogue> = {};
-    for (const item of catalogue) {
-      groups[item.group] = groups[item.group] ?? [];
-      groups[item.group].push(item);
-    }
-    return groups;
+    return (["order.meals", "order.trays"] as const)
+      .map((group) => ({ group, items: catalogue.filter((item) => item.group === group) }))
+      .filter(({ items }) => items.length > 0);
   }, [catalogue]);
 
   function updateQuantity(slug: string, name: string, price: number, delta: number) {
@@ -81,14 +80,13 @@ export function PreOrderForm() {
         </div>
         <span className="flex items-center gap-2 text-pastel-green-deep">
           <CheckCircle2 size={22} />
-          <span className="font-semibold">Pre-order received</span>
+          <span className="font-semibold">{t("order.received")}</span>
         </span>
         <h2 className="font-display text-balance text-3xl text-ink">
-          Thank you, we&rsquo;ll start cooking
+          {t("order.thanks")}
         </h2>
         <p className="max-w-md text-ink-soft">
-          Your {fulfilment} is set for {date} at {time}. We&rsquo;ll confirm
-          by email shortly. See you soon.
+          {t(`order.${fulfilment}.done`, (text) => text.replace("{date}", date).replace("{time}", time))}
         </p>
       </motion.div>
     );
@@ -100,18 +98,18 @@ export function PreOrderForm() {
         {/* Fulfilment */}
         <fieldset>
           <legend className="mb-3 font-display text-lg text-ink">
-            Collection or delivery?
+            {t("order.how")}
           </legend>
           <div className="grid grid-cols-2 gap-3">
             <FulfilmentOption
               icon={Store}
-              label="Collection"
+              label={t("order.collection")}
               active={fulfilment === "collection"}
               onClick={() => setFulfilment("collection")}
             />
             <FulfilmentOption
               icon={Truck}
-              label="Delivery"
+              label={t("order.delivery")}
               active={fulfilment === "delivery"}
               onClick={() => setFulfilment("delivery")}
             />
@@ -122,7 +120,7 @@ export function PreOrderForm() {
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div>
             <label htmlFor="date" className="mb-2 block text-sm font-medium text-ink">
-              {fulfilment === "collection" ? "Collection date" : "Delivery date"}
+              {t(`order.${fulfilment}.date`)}
             </label>
             <input
               id="date"
@@ -136,7 +134,7 @@ export function PreOrderForm() {
           </div>
           <div>
             <label htmlFor="time" className="mb-2 block text-sm font-medium text-ink">
-              Time
+              {t("order.time")}
             </label>
             <select
               id="time"
@@ -161,19 +159,20 @@ export function PreOrderForm() {
           >
             <div className="sm:col-span-2">
               <label htmlFor="address" className="mb-2 block text-sm font-medium text-ink">
-                Delivery address
+                {t("order.address")}
               </label>
               <input
                 id="address"
                 type="text"
                 required
-                placeholder="Street, building, floor"
+                placeholder={t.plain("order.address.hint")}
+                {...t.on("order.address.hint")}
                 className="focus-ring h-12 w-full rounded-2xl border border-cream-deep bg-white px-4 text-ink placeholder:text-ink-faint"
               />
             </div>
             <div>
               <label htmlFor="postcode" className="mb-2 block text-sm font-medium text-ink">
-                Postcode
+                {t("order.postcode")}
               </label>
               <input
                 id="postcode"
@@ -187,12 +186,12 @@ export function PreOrderForm() {
 
         {/* Meal selector */}
         <div>
-          <h3 className="mb-3 font-display text-lg text-ink">Choose your meals</h3>
+          <h3 className="mb-3 font-display text-lg text-ink">{t("order.choose")}</h3>
           <div className="flex flex-col gap-6">
-            {Object.entries(grouped).map(([group, items]) => (
+            {grouped.map(({ group, items }) => (
               <div key={group}>
                 <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-ink-faint">
-                  {group}
+                  {t(group)}
                 </p>
                 <div className="flex flex-col divide-y divide-cream-deep rounded-2xl border border-cream-deep bg-white">
                   {items.map((item) => {
@@ -238,12 +237,13 @@ export function PreOrderForm() {
         {/* Special instructions */}
         <div>
           <label htmlFor="instructions" className="mb-2 block text-sm font-medium text-ink">
-            Special instructions
+            {t("order.notes")}
           </label>
           <textarea
             id="instructions"
             rows={4}
-            placeholder="Allergies, spice preference, anything we should know…"
+            placeholder={t.plain("order.notes.hint")}
+            {...t.on("order.notes.hint")}
             className="focus-ring w-full rounded-2xl border border-cream-deep bg-white px-4 py-3 text-ink placeholder:text-ink-faint"
           />
         </div>
@@ -252,7 +252,7 @@ export function PreOrderForm() {
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div>
             <label htmlFor="name" className="mb-2 block text-sm font-medium text-ink">
-              Full name
+              {t("order.name")}
             </label>
             <input
               id="name"
@@ -263,7 +263,7 @@ export function PreOrderForm() {
           </div>
           <div>
             <label htmlFor="phone" className="mb-2 block text-sm font-medium text-ink">
-              Phone
+              {t("order.phone")}
             </label>
             <input
               id="phone"
@@ -274,7 +274,7 @@ export function PreOrderForm() {
           </div>
           <div className="sm:col-span-2">
             <label htmlFor="email" className="mb-2 block text-sm font-medium text-ink">
-              Email
+              {t("order.email")}
             </label>
             <input
               id="email"
@@ -289,18 +289,18 @@ export function PreOrderForm() {
       {/* Summary sidebar */}
       <div className="lg:sticky lg:top-28 lg:self-start">
         <div className="rounded-3xl bg-white p-7 soft-shadow">
-          <h3 className="font-display text-lg text-ink">Your pre-order</h3>
+          <h3 className="font-display text-lg text-ink">{t("order.yours")}</h3>
           <div className="mt-4 flex flex-col gap-2 text-sm text-ink-soft">
             <div className="flex justify-between">
-              <span>Type</span>
-              <span className="font-medium capitalize text-ink">{fulfilment}</span>
+              <span>{t("order.type")}</span>
+              <span className="font-medium capitalize text-ink">{t(`order.${fulfilment}`)}</span>
             </div>
             <div className="flex justify-between">
-              <span>Date</span>
+              <span>{t("order.date")}</span>
               <span className="font-medium text-ink">{date}</span>
             </div>
             <div className="flex justify-between">
-              <span>Time</span>
+              <span>{t("order.time")}</span>
               <span className="font-medium text-ink">{time}</span>
             </div>
           </div>
@@ -316,7 +316,7 @@ export function PreOrderForm() {
                 exit={{ opacity: 0 }}
                 className="text-sm text-ink-faint"
               >
-                Choose meals from the list to build your order.
+                {t("order.nothing")}
               </motion.p>
             ) : (
               <motion.ul key="items" className="flex flex-col gap-2 text-sm">
@@ -335,7 +335,7 @@ export function PreOrderForm() {
           <div className="my-5 h-px bg-cream-deep" />
 
           <div className="flex justify-between text-ink">
-            <span className="font-medium">Total</span>
+            <span className="font-medium">{t("order.total")}</span>
             <span className="font-display text-xl">{formatPrice(totalPrice)}</span>
           </div>
 
@@ -351,11 +351,10 @@ export function PreOrderForm() {
                 : "bg-ink text-cream hover:bg-ink/90",
             )}
           >
-            {submitting ? "Sending to the kitchen…" : "Confirm pre-order"}
+            {t(submitting ? "order.sending" : "order.confirm")}
           </motion.button>
           <p className="mt-3 text-center text-xs text-ink-faint">
-            Payment is collected on {fulfilment === "collection" ? "collection" : "delivery"}{" "}
-            for now. Online checkout is coming soon.
+            {t(`order.${fulfilment}.pay`)}
           </p>
         </div>
       </div>
@@ -370,7 +369,7 @@ function FulfilmentOption({
   onClick,
 }: {
   icon: typeof Store;
-  label: string;
+  label: React.ReactNode;
   active: boolean;
   onClick: () => void;
 }) {

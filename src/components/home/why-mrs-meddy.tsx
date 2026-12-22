@@ -8,52 +8,17 @@ import {
   Wheat,
 } from "lucide-react";
 import { Container } from "@/components/ui/container";
-import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/ui/reveal";
+import { getTexts } from "@/lib/content/texts";
 
 const reasons = [
-  {
-    icon: Sparkles,
-    title: "Fresh every day",
-    description: "Cooked that morning, not frozen and reheated on demand.",
-    color: "yellow",
-  },
-  {
-    icon: BookOpenText,
-    title: "Traditional recipes",
-    description: "Passed down through generations, kept exactly as they were.",
-    color: "pink",
-  },
-  {
-    icon: CookingPot,
-    title: "Small batch cooking",
-    description: "Cooked in trays, not vats, the way a kitchen should smell.",
-    color: "blue",
-  },
-  {
-    icon: Users2,
-    title: "Family trays",
-    description: "Whole meals sized for the table, not the takeaway box.",
-    color: "green",
-  },
-  {
-    icon: Salad,
-    title: "Vegetarian options",
-    description: "A full rotating menu, not a single sad side dish.",
-    color: "green",
-  },
-  {
-    icon: CakeSlice,
-    title: "Homemade desserts",
-    description: "Syrup-soaked and baked the same day you order.",
-    color: "yellow",
-  },
-  {
-    icon: Wheat,
-    title: "Greek ingredients",
-    description: "Real olive oil, real feta, sourced the way yiayia would.",
-    color: "pink",
-  },
+  { icon: Sparkles, text: "why.1", color: "yellow" },
+  { icon: BookOpenText, text: "why.2", color: "pink" },
+  { icon: CookingPot, text: "why.3", color: "blue" },
+  { icon: Users2, text: "why.4", color: "green" },
+  { icon: Salad, text: "why.5", color: "green" },
+  { icon: CakeSlice, text: "why.6", color: "yellow" },
+  { icon: Wheat, text: "why.7", color: "pink" },
 ] as const;
 
 const colorClasses = {
@@ -63,36 +28,44 @@ const colorClasses = {
   yellow: "bg-pastel-yellow text-pastel-yellow-deep",
 };
 
-export function WhyMrsMeddy() {
+/** A short list, not a wall of cards: the heading on one side, the seven reasons on the other. */
+export async function WhyMrsMeddy() {
+  const t = await getTexts();
+  const given = reasons.filter((reason) => t.has(reason.text));
+  if (given.length === 0) return null;
   return (
-    <section className="py-20 sm:py-28">
-      <Container>
-        <SectionHeading
-          eyebrow="Why Mrs Meddy"
-          eyebrowColor="green"
-          align="center"
-          title="Everything a home kitchen should be"
-          description="Not a marketing checklist. This is simply how the kitchen has always run."
-          className="mx-auto items-center text-center"
-        />
+    <section className="py-12 sm:py-16" aria-labelledby="why-title">
+      <Container className="grid grid-cols-1 gap-7 lg:grid-cols-[19rem_1fr] lg:items-center lg:gap-16 xl:grid-cols-[21rem_1fr] xl:gap-20">
+        <Reveal>
+          <span className="text-xs font-semibold uppercase tracking-[0.22em] text-pastel-green-deep">
+            {t("why.eyebrow")}
+          </span>
+          <h2 id="why-title" className="mt-2.5 font-display text-balance text-2xl leading-[1.15] text-ink sm:text-3xl">
+            {t("why.title")}
+          </h2>
+          <p className="mt-2.5 text-sm leading-relaxed text-ink-soft sm:text-base">
+            {t("why.text")}
+          </p>
+        </Reveal>
 
-        <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {reasons.map((reason, i) => (
-            <Reveal key={reason.title} delay={(i % 3) * 0.08}>
-              <div className="flex h-full flex-col gap-4 rounded-3xl bg-white p-7 soft-shadow">
+        <Reveal delay={0.08}>
+          {/* With two columns the first takes four, so that the odd one out is at the very end. */}
+          <ul className="grid gap-x-10 gap-y-3.5 sm:grid-flow-col sm:grid-cols-2 sm:grid-rows-4 sm:gap-y-5">
+            {given.map((reason) => (
+              <li key={reason.text} className="flex items-start gap-3">
                 <span
-                  className={`flex h-12 w-12 items-center justify-center rounded-2xl ${colorClasses[reason.color]}`}
+                  className={`flex size-8 shrink-0 items-center justify-center rounded-full ${colorClasses[reason.color]}`}
                 >
-                  <reason.icon size={22} />
+                  <reason.icon size={16} aria-hidden="true" />
                 </span>
-                <h3 className="font-display text-lg text-ink">{reason.title}</h3>
-                <p className="text-sm leading-relaxed text-ink-soft">
-                  {reason.description}
+                <p className="text-sm leading-snug text-ink-soft">
+                  <strong className="font-display text-base font-normal text-ink">{t(reason.text)}.</strong>{" "}
+                  {t(`${reason.text}.text`)}
                 </p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </Container>
     </section>
   );

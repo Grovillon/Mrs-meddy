@@ -66,7 +66,7 @@
   height: 7.4rem;
   background: var(--color-cream);
 }
-.dish-window-picture .dish-art { position: relative; z-index: 1; }
+.dish-window-picture :is(.dish-art, .photo-plate) { position: relative; z-index: 1; }
 
 .dish-window-text {
   display: flex;
@@ -145,7 +145,7 @@
   }
   .dish-window-page { display: block; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
   .dish-window-picture { min-height: 0; padding: 4.6rem 0 1.5rem; }
-  .dish-window-picture .dish-art { width: min(66vw, 19rem); }
+  .dish-window-picture :is(.dish-art, .photo-plate) { width: min(66vw, 19rem); }
   .dish-window-picture::after { height: 3.4rem; }
   .dish-window-text { overflow: visible; margin: 0; padding: 0.2rem 1.35rem 0; }
   .dish-window-greek,

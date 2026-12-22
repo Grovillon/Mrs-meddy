@@ -4,20 +4,27 @@ import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import { ProductCard } from "@/components/ui/product-card";
+import { onMenu, under } from "@/lib/content/site";
+import { useSite, useTexts } from "@/lib/content/site-context";
 import { categories } from "@/lib/data/categories";
-import { meals } from "@/lib/data/meals";
 import { cn } from "@/lib/utils";
 import type { CategorySlug } from "@/lib/types";
 
 export function MenuGrid() {
+  const t = useTexts();
+  const { dishes } = useSite();
+  const meals = useMemo(() => dishes.filter(onMenu), [dishes]);
+  /* Only what this page has: the trays and the oil are on pages of their own. */
+  const filters = categories.filter(({ slug }) => slug !== "family-trays" && slug !== "olive-oil" && meals.some(under(slug)));
+
   const searchParams = useSearchParams();
   const initial = searchParams.get("category") as CategorySlug | null;
   const [active, setActive] = useState<CategorySlug | "all">(initial ?? "all");
 
   const filtered = useMemo(() => {
     if (active === "all") return meals;
-    return meals.filter((meal) => meal.categories.includes(active));
-  }, [active]);
+    return meals.filter(under(active));
+  }, [active, meals]);
 
   return (
     <div>
@@ -27,20 +34,18 @@ export function MenuGrid() {
         aria-label="Filter meals by category"
       >
         <FilterPill
-          label="All"
+          label={t("menu.all")}
           active={active === "all"}
           onClick={() => setActive("all")}
         />
-        {categories
-          .filter((c) => !c.href)
-          .map((cat) => (
-            <FilterPill
-              key={cat.slug}
-              label={cat.name}
-              active={active === cat.slug}
-              onClick={() => setActive(cat.slug)}
-            />
-          ))}
+        {filters.map((cat) => (
+          <FilterPill
+            key={cat.slug}
+            label={t(`category.${cat.slug}`)}
+            active={active === cat.slug}
+            onClick={() => setActive(cat.slug)}
+          />
+        ))}
       </div>
 
       <motion.div
@@ -64,6 +69,7 @@ export function MenuGrid() {
                 description: meal.description,
                 price: meal.price,
                 color: meal.color,
+                photo: meal.photo,
               }}
             />
           </motion.div>
@@ -72,7 +78,7 @@ export function MenuGrid() {
 
       {filtered.length === 0 && (
         <p className="py-16 text-center text-ink-soft">
-          Nothing in this category today. Check back tomorrow.
+          {t("menu.empty")}
         </p>
       )}
     </div>
@@ -84,7 +90,7 @@ function FilterPill({
   active,
   onClick,
 }: {
-  label: string;
+  label: React.ReactNode;
   active: boolean;
   onClick: () => void;
 }) {

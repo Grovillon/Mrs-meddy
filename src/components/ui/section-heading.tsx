@@ -9,7 +9,7 @@ export function SectionHeading({
   className,
   eyebrowColor = "yellow",
 }: {
-  eyebrow?: string;
+  eyebrow?: React.ReactNode;
   title: React.ReactNode;
   description?: React.ReactNode;
   align?: "left" | "center";

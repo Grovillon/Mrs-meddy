@@ -20,6 +20,31 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+## The kitchen: /admin
+
+The menu, the photos and every phrase of the site are changed at `/admin`, in
+Greek, from a phone or a computer. Three screens: what is on the table each day,
+all the dishes, and the words, which are pressed on the page itself.
+
+1. Copy `.env.example` to `.env.local` and give `ADMIN_PASSWORD` at least 10
+   characters. Without it nobody can get in.
+2. On one computer that is all: what is changed is kept in the folder `.content`,
+   which is not in git.
+3. Online it needs a project at [sanity.io](https://www.sanity.io) (the free plan
+   is enough): `SANITY_PROJECT_ID` and `SANITY_TOKEN` go into the hosting's
+   settings, next to the password. Nothing has to be set up inside Sanity.
+
+How it works:
+
+- `src/lib/data` holds what the site started with. The store keeps only what was
+  changed since, one document each, and `src/lib/content` puts the two together.
+- Pages stay static. Publishing makes all of them again at once, and the days turn
+  over by themselves.
+- Phrases are written `t("hero.text")` in the components and live in
+  `src/lib/data/texts.ts`. A new one there can be changed in the admin straight away.
+- Changes wait in the browser until they are published. They go up all together or
+  not at all, never over somebody else's, and the last one can be taken back.
+
 ## Project structure
 
 ```
@@ -35,9 +60,12 @@ src/
     faq/               FAQ accordion
     cart/              basket drawer
     ui/                shared primitives (Button, Card, Reveal, etc.)
+    admin/             the kitchen's own screens
   lib/
-    data/              static content (meals, categories, weekly menu, olive oil, testimonials, FAQ)
-    site-config.ts     brand-wide constants (nav, hours, contact info)
+    data/              what the site started with: dishes, week, phrases, place
+    content/           what it shows now, and where that is kept (Sanity or a folder)
+    admin/             the password, publishing, and what the screens need
+    site-config.ts     brand-wide constants
     cart-context.tsx   client-side basket state
     types.ts           shared domain types
 ```
@@ -53,10 +81,6 @@ without restructuring:
 - **Resend** — newsletter and contact forms are client-only today; both
   `onSubmit` handlers are the natural place to call a server action / API
   route that sends via Resend.
-- **Supabase / CMS** — all content (`lib/data/*.ts`) is static and typed;
-  swapping the static arrays for fetched data keeps every consuming
-  component unchanged.
-- **Auth / admin dashboard** — no auth exists yet; routes are all public.
 
 ## Scripts
 

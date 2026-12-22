@@ -1,0 +1,25 @@
+/* The site inside the admin (edit-mode.tsx). It is not there for the page's own layout. */
+html:has(.edit-mode) { scrollbar-width: thin; }
+.edit-mode { display: contents; }
+.edit-mode [data-text] { cursor: pointer; scroll-margin: 6.5rem 0 2rem; }
+@media (hover: hover) {
+  .edit-mode [data-text]:hover:not([data-chosen]) { border-radius: 4px; outline: 2px solid var(--color-pastel-blue-deep); outline-offset: 4px; }
+}
+/* A phrase that was left empty can be pressed too. */
+.edit-mode span[data-text]:empty::before { content: "κενό"; padding: 0.1em 0.7em; border: 1.5px dashed currentColor; border-radius: 99px; font: 500 0.875rem/1.5 system-ui, sans-serif; letter-spacing: 0; text-transform: none; opacity: 0.6; }
+.edit-mark { position: fixed; z-index: 90; box-sizing: content-box; padding: 9px 12px; margin: -9px -12px; border-radius: 12px; box-shadow: 0 0 0 3px var(--color-pastel-blue-deep); pointer-events: none; }
+
+/* Instead of a page, for whoever is not in any more. */
+.edit-out { max-width: 26rem; margin: 30vh auto; padding: 0 1.5rem; font: 500 1rem/1.6 system-ui, sans-serif; text-align: center; }
+.edit-out a { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Nothing moves, and nothing waits to be scrolled to. */
+.edit-mode *, .edit-mode *::before, .edit-mode *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+.edit-mode .reveal { opacity: 1 !important; transform: none !important; }
+
+/* With a phone's keyboard up there is little left to see: what always stays in view lets go of it. */
+@media (max-height: 28rem) {
+  .edit-mode > header:not(:has([data-chosen])) { position: static; }
+  .edit-mode > .fixed.bottom-0:not(:has([data-chosen])) { display: none; }
+  .edit-mode [data-text] { scroll-margin-top: 1.5rem; }
+}

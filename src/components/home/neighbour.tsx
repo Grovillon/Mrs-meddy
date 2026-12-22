@@ -6,6 +6,7 @@ import { MeddyRig } from "@/components/meddy/rig";
 import { pointer, pointerIdle } from "@/components/meddy/pointer";
 import { placeOf, prefersStill, useFrames } from "@/components/meddy/use-frames";
 import { Container } from "@/components/ui/container";
+import { useTexts } from "@/lib/content/site-context";
 import "@/components/meddy/meddy.css";
 import "./neighbour.css";
 
@@ -13,6 +14,7 @@ const her = { __html: parts.torso + parts.bib + parts.sleeveR + parts.wave + par
 const herArm = { __html: parts.armL + parts.handL };
 
 export function Neighbour() {
+  const t = useTexts();
   const panel = useRef<HTMLDivElement>(null);
   const scene = useRef<SVGSVGElement>(null);
   const field = useRef<HTMLInputElement>(null);
@@ -143,16 +145,13 @@ export function Neighbour() {
           </svg>
 
           <div className="neighbour-says">
-            <h2 id="neighbour-title">Who&rsquo;s the new neighbour?</h2>
-            <p className="neighbour-hello">
-              That&rsquo;ll be me. I&rsquo;m still unpacking the pots. Leave me your email and I&rsquo;ll knock
-              when the kitchen opens.
-            </p>
+            <h2 id="neighbour-title">{t("neighbour.title")}</h2>
+            <p className="neighbour-hello">{t("neighbour.text")}</p>
             {state === "done" ? (
-              <p className="neighbour-done" role="status">Lovely. I&rsquo;ll knock for you.</p>
+              <p className="neighbour-done" role="status">{t("neighbour.done")}</p>
             ) : (
               <form method="dialog" onSubmit={submit} noValidate>
-                <label htmlFor="neighbour-email">Your email</label>
+                <label htmlFor="neighbour-email">{t("neighbour.label")}</label>
                 <div>
                   <input
                     ref={field}
@@ -166,12 +165,10 @@ export function Neighbour() {
                     onFocus={() => wake.current()}
                     onInput={() => wake.current()}
                   />
-                  <button type="submit">Knock for me</button>
+                  <button type="submit">{t("neighbour.button")}</button>
                 </div>
                 <p id="neighbour-note" role={state === "wrong" ? "alert" : undefined} data-wrong={state === "wrong"}>
-                  {state === "wrong"
-                    ? "I can’t find you with that one. It should look like you@example.com."
-                    : "One email, the day we open. That’s all."}
+                  {t(state === "wrong" ? "neighbour.wrong" : "neighbour.note")}
                 </p>
               </form>
             )}

@@ -1,3 +1,7 @@
+import type { TextId } from "@/lib/data/texts";
+
+/* What does not change from day to day. The phrases are in lib/data/texts.ts, the address and
+   the hours in lib/data/place.ts: those can also be changed in the admin. */
 export const siteConfig = {
   name: "Mrs Meddy",
   tagline: "Home cooked. Made with love.",
@@ -5,56 +9,31 @@ export const siteConfig = {
     "Mrs Meddy brings slow-cooked, home-style Greek meals to your table: the same recipes passed down through generations, made fresh every single day.",
   url: "https://mrsmeddy.com",
   locale: "en_GB",
-  phone: "+44 20 1234 5678",
-  email: "hello@mrsmeddy.com",
-  address: {
-    street: "14 Kitchen Lane",
-    city: "London",
-    postcode: "N1 6AA",
-    country: "United Kingdom",
-  },
-  hours: [
-    { day: "Monday", time: "11:00 – 20:00" },
-    { day: "Tuesday", time: "11:00 – 20:00" },
-    { day: "Wednesday", time: "11:00 – 20:00" },
-    { day: "Thursday", time: "11:00 – 20:00" },
-    { day: "Friday", time: "11:00 – 21:00" },
-    { day: "Saturday", time: "10:00 – 21:00" },
-    { day: "Sunday", time: "10:00 – 17:00" },
-  ],
-  social: {
-    instagram: "https://instagram.com/mrsmeddy",
-    facebook: "https://facebook.com/mrsmeddy",
-    tiktok: "https://tiktok.com/@mrsmeddy",
-  },
-  nav: [
-    { label: "Menu", href: "/menu" },
-    { label: "Today's Menu", href: "/menu/today" },
-    { label: "Family Trays", href: "/family-trays" },
-    { label: "Olive Oil", href: "/olive-oil" },
-    { label: "Our Story", href: "/about" },
-    { label: "FAQ", href: "/faq" },
-  ],
-  footerNav: [
-    {
-      title: "Explore",
-      links: [
-        { label: "Menu", href: "/menu" },
-        { label: "Today's Menu", href: "/menu/today" },
-        { label: "Family Trays", href: "/family-trays" },
-        { label: "Olive Oil", href: "/olive-oil" },
-      ],
-    },
-    {
-      title: "Mrs Meddy",
-      links: [
-        { label: "Our Story", href: "/about" },
-        { label: "Pre-order", href: "/pre-order" },
-        { label: "FAQ", href: "/faq" },
-        { label: "Contact", href: "/contact" },
-      ],
-    },
-  ],
 } as const;
 
-export type SiteConfig = typeof siteConfig;
+export const nav = [
+  { label: "nav.menu", href: "/menu" },
+  { label: "nav.today", href: "/menu/today" },
+  { label: "nav.trays", href: "/family-trays" },
+  { label: "nav.desserts", href: "/desserts" },
+  { label: "nav.oil", href: "/olive-oil" },
+  { label: "nav.story", href: "/about" },
+] as const satisfies NavLink[];
+
+export const footerNav: { title: TextId; links: NavLink[] }[] = [
+  {
+    title: "footer.explore",
+    links: nav.slice(0, 5),
+  },
+  {
+    title: "footer.meddy",
+    links: [
+      { label: "nav.story", href: "/about" },
+      { label: "footer.pre-order", href: "/pre-order" },
+      { label: "footer.faq", href: "/faq" },
+      { label: "nav.contact", href: "/contact" },
+    ],
+  },
+];
+
+type NavLink = { label: TextId; href: string };

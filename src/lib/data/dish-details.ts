@@ -1,26 +1,14 @@
-import { familyTrays } from "@/lib/data/family-trays";
-import { meals } from "@/lib/data/meals";
-import { oliveOil } from "@/lib/data/olive-oil";
+import type { Dish } from "@/lib/types";
 
 /**
  * What the dish window adds to a card.
  *
  * `usual` is how the dish is normally made in Greek homes. It is NOT Mrs Meddy's
- * recipe, and the window says so. Once her recipes are signed off, fill in
- * `ingredients`, `allergens` and `portion`: the window then shows those instead
- * and stops saying that they are still to be confirmed.
+ * recipe, and the window says so. Once her recipes are signed off, `ingredients`,
+ * `allergens` and `portion` are filled in from the admin: the window then shows those
+ * instead and stops saying that they are still to be confirmed.
  */
-export interface DishDetails {
-  /** What she says about it. */
-  line: string;
-  /** How to say the name. */
-  say?: string;
-  usual?: string;
-  /** Confirmed facts only. */
-  ingredients?: string;
-  allergens?: string;
-  portion?: string;
-}
+type DishDetails = Pick<Dish, "line" | "say" | "usual" | "ingredients" | "allergens" | "portion">;
 
 const usual = {
   moussaka: "Aubergine, minced lamb, onion, tomato, warm spices, hard cheese, and a béchamel of milk, butter, flour and eggs.",
@@ -29,7 +17,7 @@ const usual = {
   chicken: "Chicken, potatoes, lemon, oregano, garlic and olive oil.",
 };
 
-const details: Record<string, DishDetails> = {
+export const details: Record<string, DishDetails> = {
   moussaka: { say: "moo-sah-KAHS", line: "Let it rest before you cut it. I know. Let it rest.", usual: usual.moussaka },
   pastitsio: { say: "pah-STEET-see-oh", line: "You’d call it pasta bake. I’ll let that go.", usual: usual.pastitsio },
   gemista: { say: "yeh-mee-STAH", line: "Better warm than hot. And yes, you eat the lid.", usual: usual.gemista },
@@ -72,26 +60,3 @@ const details: Record<string, DishDetails> = {
 
   "extra-virgin-olive-oil": { line: "Use more than you think. Then a bit more." },
 };
-
-export interface Dish extends DishDetails {
-  slug: string;
-  name: string;
-  greekName?: string;
-  description: string;
-  price: number;
-  color: "blue" | "pink" | "green" | "yellow";
-  kind: "meal" | "tray" | "oil";
-}
-
-const all: Dish[] = [
-  ...meals.map((m) => ({ ...m, kind: "meal" as const })),
-  ...familyTrays.map((t) => ({ ...t, kind: "tray" as const, portion: t.serves })),
-  { ...oliveOil, kind: "oil" as const },
-].map((item) => ({ ...item, ...details[item.slug] }));
-
-const bySlug = new Map(all.map((dish) => [dish.slug, dish]));
-const byName = new Map(all.map((dish) => [dish.name, dish.slug]));
-
-export const findDish = (slug: string) => bySlug.get(slug);
-/** The weekly menu lists dishes by name. */
-export const slugOf = (name: string) => byName.get(name);

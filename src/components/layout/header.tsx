@@ -8,11 +8,13 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, ShoppingBasket, X } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
-import { siteConfig } from "@/lib/site-config";
+import { nav } from "@/lib/site-config";
 import { useCart } from "@/lib/cart-context";
+import { useTexts } from "@/lib/content/site-context";
 import { cn } from "@/lib/utils";
 
 export function Header() {
+  const t = useTexts();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
@@ -66,7 +68,7 @@ export function Header() {
         </Link>
 
         <nav className="hidden items-center lg:flex xl:gap-1" aria-label="Primary">
-          {siteConfig.nav.map((item) => {
+          {nav.map((item) => {
             const active = pathname === item.href;
             return (
               <Link
@@ -77,7 +79,7 @@ export function Header() {
                   active && "text-ink",
                 )}
               >
-                {item.label}
+                {t(item.label)}
                 {active && (
                   <motion.span
                     layoutId="nav-active"
@@ -89,13 +91,13 @@ export function Header() {
           })}
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
-          <Button href="/contact" variant="ghost" size="sm">
-            Contact
+        <div className="hidden items-center gap-1.5 lg:flex xl:gap-3">
+          <Button href="/contact" variant="ghost" size="sm" className="px-2 xl:px-5">
+            {t("nav.contact")}
           </Button>
           <CartButton count={totalCount} onClick={openCart} />
           <Button href="/pre-order" size="sm">
-            Order Now
+            {t("nav.order")}
           </Button>
         </div>
 
@@ -122,8 +124,8 @@ export function Header() {
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden border-t border-cream-deep bg-cream lg:hidden"
           >
-            <Container className="flex flex-col gap-1 py-4">
-              {siteConfig.nav.map((item, i) => (
+            <Container className="flex max-h-[calc(100dvh-5rem)] flex-col gap-1 overflow-y-auto overscroll-contain py-4">
+              {nav.map((item, i) => (
                 <motion.div
                   key={item.href}
                   initial={{ opacity: 0, x: -12 }}
@@ -134,16 +136,16 @@ export function Header() {
                     href={item.href}
                     className="focus-ring block rounded-xl px-3 py-3 text-lg font-medium text-ink"
                   >
-                    {item.label}
+                    {t(item.label)}
                   </Link>
                 </motion.div>
               ))}
               <div className="mt-3 flex flex-col gap-2">
                 <Button href="/contact" variant="outline" className="w-full">
-                  Contact
+                  {t("nav.contact")}
                 </Button>
                 <Button href="/pre-order" className="w-full">
-                  Order Now
+                  {t("nav.order")}
                 </Button>
               </div>
             </Container>

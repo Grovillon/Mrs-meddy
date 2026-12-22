@@ -1,4 +1,5 @@
-@import "tailwindcss";
+/* Only src is looked through for class names: what the admin keeps in .content must not start a new build. */
+@import "tailwindcss" source("..");
 
 :root {
   /* Warm neutrals */

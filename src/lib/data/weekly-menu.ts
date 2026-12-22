@@ -1,43 +1,30 @@
-import type { DayMenu } from "@/lib/types";
+import type { DayPlan, Weekday } from "@/lib/types";
 
-export const weeklyMenu: DayMenu[] = [
-  {
-    day: "Monday",
-    short: "Mon",
-    meals: ["Moussaka", "Fasolada", "Spinach Pie"],
+/** What is on the table each day, by the dish's slug, until it is changed in the admin. */
+export const firstWeek: Record<Weekday, DayPlan> = {
+  Monday: {
+    dishes: ["moussaka", "fasolada", "spinach-pie"],
     note: "The week starts the way it should, with a tray in the oven.",
   },
-  {
-    day: "Tuesday",
-    short: "Tue",
-    meals: ["Chicken Lemon Oregano", "Gigantes", "Galaktoboureko"],
+  Tuesday: {
+    dishes: ["chicken-lemon-oregano", "gigantes", "galaktoboureko"],
   },
-  {
-    day: "Wednesday",
-    short: "Wed",
-    meals: ["Pastitsio", "Avgolemono Soup", "Spinach Pie"],
+  Wednesday: {
+    dishes: ["pastitsio", "avgolemono-soup", "spinach-pie"],
   },
-  {
-    day: "Thursday",
-    short: "Thu",
-    meals: ["Beef Stifado", "Gemista", "Galaktoboureko"],
+  Thursday: {
+    dishes: ["beef-stifado", "gemista", "galaktoboureko"],
     note: "Slow-braised beef, exactly the way it should take all day.",
   },
-  {
-    day: "Friday",
-    short: "Fri",
-    meals: ["Gemista", "Fasolada", "Spinach Pie"],
+  Friday: {
+    dishes: ["gemista", "fasolada", "spinach-pie"],
   },
-  {
-    day: "Saturday",
-    short: "Sat",
-    meals: ["Moussaka", "Beef Stifado", "Galaktoboureko"],
+  Saturday: {
+    dishes: ["moussaka", "beef-stifado", "galaktoboureko"],
     note: "Our busiest table day. The whole family menu, out in full.",
   },
-  {
-    day: "Sunday",
-    short: "Sun",
-    meals: ["Family Lemon Chicken", "Gigantes", "Galaktoboureko"],
+  Sunday: {
+    dishes: ["family-chicken", "gigantes", "galaktoboureko"],
     note: "Sunday lunch. The one meal nobody misses.",
   },
-];
+};

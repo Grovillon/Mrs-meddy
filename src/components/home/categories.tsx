@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/ui/reveal";
+import { getTexts } from "@/lib/content/texts";
 import { categories } from "@/lib/data/categories";
 
 const colorClasses = {
@@ -12,15 +13,16 @@ const colorClasses = {
   yellow: "bg-pastel-yellow",
 };
 
-export function Categories() {
+export async function Categories() {
+  const t = await getTexts();
   return (
     <section className="bg-white py-20 sm:py-28">
       <Container>
         <SectionHeading
-          eyebrow="Find your table"
+          eyebrow={t("categories.eyebrow")}
           eyebrowColor="blue"
-          title="A little of everything, made the same slow way"
-          description="From vegan gigantes to family-sized trays, every category gets the same care. Nothing is the 'safe option' on the side."
+          title={t("categories.title")}
+          description={t("categories.text")}
         />
 
         <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
@@ -36,10 +38,10 @@ export function Categories() {
                 />
                 <div>
                   <h3 className="font-display text-lg text-ink sm:text-xl">
-                    {cat.name}
+                    {t(`category.${cat.slug}`)}
                   </h3>
                   <p className="mt-1 text-xs leading-snug text-ink-soft sm:text-sm">
-                    {cat.description}
+                    {t(`category.${cat.slug}.text`)}
                   </p>
                 </div>
               </Link>

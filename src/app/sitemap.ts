@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/menu",
     "/menu/today",
     "/family-trays",
+    "/desserts",
     "/olive-oil",
     "/pre-order",
     "/contact",

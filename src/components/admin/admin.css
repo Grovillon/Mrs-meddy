@@ -1,0 +1,214 @@
+/* The kitchen's side: the site's own colours, and letters that have Greek in them.
+   Every screen is made of what is in here. The site's own cards appear inside it as they
+   are, so nothing is styled by its tag alone. */
+.desk {
+  --ink: var(--color-ink);
+  --soft: var(--color-ink-soft);
+  --line: rgb(44 36 29 / 0.1);
+  --edge: rgb(44 36 29 / 0.16);
+  --desk-side: 2.5rem;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--color-cream);
+  color: var(--ink);
+  font: 400 0.9375rem/1.42 var(--font-commissioner), system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+.desk :is(button, a, input, textarea, [tabindex]):focus-visible,
+.desk :is(label, div):has(> input:not([type="text"], [type="password"], [type="search"], [type="time"]):focus-visible) {
+  outline: 2.5px solid var(--ink);
+  outline-offset: 2px;
+}
+.desk button:not(:disabled) { cursor: pointer; }
+
+/* ---------- letters ---------- */
+.desk-h { font-weight: 500; font-variation-settings: "FLAR" 100, "VOLM" 100; letter-spacing: -0.005em; }
+h1.desk-h { font-size: 2.0625rem; line-height: 1.1; }
+h2.desk-h { font-size: 1.3125rem; line-height: 1.25; }
+/* Names of dishes, and everything else that is as it will be on the site. */
+.desk-en { font-family: var(--font-display), serif; }
+.desk-soft { color: var(--soft); }
+.desk-hint { display: block; margin-top: 0.375rem; font-size: 0.8125rem; color: var(--soft); }
+.desk-wrong { color: #a03744; font-weight: 500; }
+
+/* ---------- to press ---------- */
+.desk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3.125rem;
+  padding: 0.5rem 1.75rem;
+  border-radius: 99px;
+  background: var(--ink);
+  color: var(--color-cream);
+  font-size: 0.96875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  transition: opacity 0.2s, background-color 0.2s;
+}
+.desk-btn:hover:not(:disabled) { background: #453a30; }
+.desk-btn:disabled { opacity: 0.35; }
+.desk-btn--line { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px rgb(44 36 29 / 0.18); }
+.desk-btn--line:hover:not(:disabled) { background: var(--color-cream-deep); }
+.desk-btn--bare { padding-inline: 0.875rem; background: none; color: var(--ink); }
+.desk-btn--bare:hover:not(:disabled) { background: rgb(44 36 29 / 0.06); }
+.desk-link { font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1.5px; }
+
+.desk-pill {
+  display: inline-flex;
+  gap: 0.375rem;
+  align-items: center;
+  flex: none;
+  min-height: 2.125rem;
+  padding: 0.25rem 0.875rem;
+  border-radius: 99px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--soft);
+  font-size: 0.84375rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.desk-pill i { font-style: normal; font-weight: 400; opacity: 0.7; }
+.desk-pill[aria-pressed="true"] { background: var(--ink); color: var(--color-cream); }
+
+.desk-ticks { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.desk-tick {
+  position: relative;
+  display: inline-flex;
+  gap: 0.375rem;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.375rem;
+  padding: 0.25rem 0.9375rem;
+  border-radius: 99px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px var(--edge);
+  color: var(--soft);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.desk-tick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.desk-tick svg { display: none; }
+.desk-tick:has(input:checked) { background: var(--color-pastel-green); box-shadow: inset 0 0 0 1.5px var(--color-pastel-green-deep); color: var(--ink); }
+.desk-tick:has(input:checked) svg { display: block; }
+/* The seven days in a row: there the colour says it, there is no room for a tick. */
+.desk-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.3125rem; }
+.desk-week .desk-tick { min-height: 2.625rem; padding: 0; border-radius: 0.875rem; font-size: 0.84375rem; }
+.desk-week .desk-tick svg { display: none; }
+
+.desk-seg { display: inline-flex; padding: 0.25rem; border-radius: 99px; background: var(--color-cream-deep); font-size: 0.875rem; font-weight: 500; }
+.desk-seg label { position: relative; flex: 1; padding: 0.5625rem 1.125rem; border-radius: 99px; color: var(--soft); text-align: center; white-space: nowrap; cursor: pointer; }
+.desk-seg input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.desk-seg label:has(input:checked) { background: #fff; box-shadow: 0 1px 5px rgb(44 36 29 / 0.14); color: var(--ink); }
+.desk-seg label:has(input:disabled) { opacity: 0.45; cursor: default; }
+
+/* ---------- to write in ---------- */
+.desk-field { display: block; min-width: 0; }
+.desk-field > b, .desk-label { display: block; margin-bottom: 0.4375rem; font-size: 0.875rem; font-weight: 600; }
+.desk-field > b i, .desk-label i { font-style: normal; font-weight: 400; color: var(--soft); }
+.desk-box {
+  display: block;
+  width: 100%;
+  min-height: 3.125rem;
+  padding: 0.6875rem 1.0625rem;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px rgb(44 36 29 / 0.14);
+  color: var(--ink);
+  font-size: 1rem; /* smaller than this, and an iPhone zooms in */
+  line-height: 1.4;
+}
+.desk-box::placeholder { color: var(--soft); opacity: 0.85; }
+.desk .desk-box:focus-visible { outline: none; box-shadow: inset 0 0 0 2.5px var(--color-pastel-blue-deep), 0 0 0 1px var(--color-pastel-blue-deep); }
+textarea.desk-box { resize: none; field-sizing: content; }
+.desk-box[aria-invalid="true"] { box-shadow: inset 0 0 0 2px var(--color-pastel-pink-deep); }
+
+/* ---------- the top ---------- */
+.desk-top {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: 4.375rem;
+  padding: 0 var(--desk-side);
+  border-bottom: 1px solid var(--line);
+}
+.desk-brand { display: flex; align-items: center; gap: 0.6875rem; justify-self: start; font-size: 1.1875rem; }
+.desk-brand img { width: 2.375rem; height: 2.375rem; border-radius: 50%; }
+.desk-brand .desk-h { padding-left: 0.6875rem; border-left: 1px solid rgb(44 36 29 / 0.2); font-size: 1.0625rem; line-height: 1.2; color: var(--soft); }
+.desk-tabs { display: flex; gap: 2.125rem; align-self: stretch; font-weight: 500; color: var(--soft); }
+.desk-tabs a { position: relative; display: flex; align-items: center; border-block: 2px solid transparent; white-space: nowrap; }
+.desk-tabs a:hover { color: var(--ink); }
+.desk-tabs a[aria-current] { color: var(--ink); border-bottom-color: var(--color-pastel-pink-deep); }
+/* Something on that screen has not gone up yet. */
+.desk-tabs a[data-waiting]::after { content: ""; position: absolute; right: -0.75rem; width: 0.4375rem; height: 0.4375rem; border-radius: 50%; background: var(--color-pastel-yellow-deep); }
+.desk-side { display: flex; gap: 1.625rem; justify-content: flex-end; align-items: center; font-weight: 500; }
+.desk-side a { display: flex; gap: 0.3125rem; align-items: center; }
+.desk-out { color: var(--soft); font-weight: 500; }
+.desk-out:hover { color: var(--ink); }
+.desk-out--end { display: none; text-align: center; }
+
+/* ---------- the bottom: what is waiting to go up ---------- */
+.desk-bar {
+  position: fixed;
+  z-index: 30;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  min-height: 5.25rem;
+  padding: 0.75rem var(--desk-side);
+  background: #fff;
+  box-shadow: 0 -1px 0 var(--line), 0 -12px 30px rgb(44 36 29 / 0.06);
+}
+.desk-bar--done { background: var(--color-pastel-green); }
+.desk-bar-what { flex: 1; min-width: 0; line-height: 1.32; }
+.desk-bar-what b { display: block; font-weight: 600; }
+.desk-dot { flex: none; width: 0.6875rem; height: 0.6875rem; border-radius: 50%; background: var(--color-pastel-green-deep); }
+.desk-dot--waiting { background: var(--color-pastel-yellow-deep); }
+/* What the bar covers must still be reachable underneath it. */
+.desk-screen { flex: 1; padding-bottom: 6.5rem; }
+
+/* ---------- the door ---------- */
+.door { display: grid; justify-items: center; align-content: center; flex: 1; width: 100%; max-width: 25rem; margin: 0 auto; padding: 2rem 1.5rem 14vh; text-align: center; }
+.door img { border-radius: 50%; }
+.door h1 { margin: 1.25rem 0 1.5rem; }
+.door > .desk-btn { margin: 1.5rem 0; }
+.door form { display: grid; gap: 0.75rem; width: 100%; text-align: left; }
+.door form p { min-height: 1.4em; color: #a03744; font-weight: 500; }
+.door-word { position: relative; }
+.door-word .desk-box { padding-right: 3.25rem; }
+.door-word .desk-box::-ms-reveal { display: none; } /* Edge has an eye of its own */
+.door-word button { position: absolute; top: 50%; right: 0.25rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; color: var(--soft); translate: 0 -50%; }
+@media (hover: hover) { .door-word button:hover { color: var(--ink); } }
+
+@media (max-width: 60rem) {
+  .desk { --desk-side: 1.25rem; }
+  h1.desk-h { font-size: 1.75rem; }
+  .desk-top { grid-template-columns: 1fr auto; min-height: 0; padding: 0; }
+  .desk-brand { padding: 0.75rem 0 0.25rem var(--desk-side); gap: 0.5625rem; font-size: 1.0625rem; }
+  .desk-brand img { width: 2rem; height: 2rem; }
+  .desk-brand .desk-h, .desk-top .desk-out { display: none; }
+  .desk-side { padding: 0.75rem var(--desk-side) 0.25rem 0; font-size: 0.875rem; }
+  .desk-tabs { grid-area: 2 / 1 / 3 / 3; justify-content: space-between; gap: 0.75rem; padding: 0 var(--desk-side); }
+  .desk-tabs a { min-height: 2.75rem; }
+  .desk-bar { gap: 0.6875rem; min-height: 0; padding: 1.125rem var(--desk-side) calc(1.125rem + env(safe-area-inset-bottom)); }
+  /* What it is and "never mind" on the first line, everything else on lines of its own. */
+  .desk-bar--waiting { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.875rem 0.75rem; }
+  .desk-bar--waiting > * { grid-column: 1 / -1; }
+  .desk-bar--waiting > .desk-dot, .desk-bar-what .desk-bar-count { display: none; }
+  .desk-bar--waiting > .desk-bar-what { grid-area: 1 / 1 / 2 / 2; }
+  .desk-bar-count + .desk-soft { color: var(--ink); font-weight: 600; }
+  .desk-bar--waiting > .desk-btn--bare { grid-area: 1 / 2 / 2 / 3; align-self: start; min-height: 0; padding: 0; font-weight: 500; }
+  .desk-bar--waiting > .desk-btn--bare:hover { background: none; }
+  .desk-screen:has(.desk-bar--waiting) { padding-bottom: 14rem; }
+  .desk-btn--later { display: none; }
+  .desk-out--end { display: block; padding-top: 1.25rem; }
+  .desk-out--end button { padding: 0.75rem 1.5rem; }
+}

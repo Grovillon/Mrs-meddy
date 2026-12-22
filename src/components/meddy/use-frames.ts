@@ -3,6 +3,9 @@
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { onPointerMove } from "./pointer";
 
+/** Everything keeps still, whatever the visitor's device says: for where the site is shown so that it can be changed. */
+export const stillness = { forced: false };
+
 /**
  * Runs `step(dt)` on every frame, but only while it is worth it: the element is
  * on screen, the tab is visible, the visitor has not asked for reduced motion,
@@ -31,7 +34,7 @@ export function useFrames(
 
     const loop = (t: number) => {
       raf = 0;
-      if (!visible || document.hidden || still.matches) return;
+      if (!visible || document.hidden || still.matches || stillness.forced) return;
       const dt = Math.max(0, Math.min(0.05, (t - last) / 1000));
       last = t;
       const busy = latest.current(dt);
@@ -40,7 +43,7 @@ export function useFrames(
     const start = () => {
       const now = performance.now();
       until = now + awakeFor;
-      if (!raf && visible && !still.matches) {
+      if (!raf && visible && !still.matches && !stillness.forced) {
         last = now;
         raf = requestAnimationFrame(loop);
       }
@@ -110,7 +113,7 @@ const REDUCED = "(prefers-reduced-motion: reduce)";
 
 /** Has the visitor asked their device for less motion? For effects and event handlers. */
 export const prefersStill = () =>
-  typeof window !== "undefined" && window.matchMedia(REDUCED).matches;
+  typeof window !== "undefined" && (stillness.forced || window.matchMedia(REDUCED).matches);
 
 const onChange = (tell: () => void) => {
   const query = window.matchMedia(REDUCED);
